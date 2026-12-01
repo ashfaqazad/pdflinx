@@ -50,7 +50,7 @@ export default function FreePdfToolsPage() {
       { "@type": "Question", name: "What are free PDF tools?", acceptedAnswer: { "@type": "Answer", text: "Free PDF tools are browser-based utilities that let you convert, merge, split, compress, protect, unlock, rotate, sign, OCR, edit, crop, repair, and watermark PDF files online without installing software." } },
       { "@type": "Question", name: "Are PDFLinx PDF tools completely free?", acceptedAnswer: { "@type": "Answer", text: "Yes. All 30+ PDFLinx tools are free to use with no signup, no watermark added to your files, and no hidden charges." } },
       { "@type": "Question", name: "Can I use PDF tools on mobile and desktop?", acceptedAnswer: { "@type": "Answer", text: "Yes. PDFLinx works in your browser on Windows, macOS, Linux, Android, and iOS — no app download required." } },
-      { "@type": "Question", name: "Is it safe to use online PDF tools?", acceptedAnswer: { "@type": "Answer", text: "PDFLinx is designed to be privacy-friendly. Many tools process files directly in your browser without uploading to a server. Files that are uploaded are not stored permanently." } },
+      { "@type": "Question", name: "Is it safe to use online PDF tools?", acceptedAnswer: { "@type": "Answer", text: "Most tools process files inside your browser, so nothing is uploaded. AI Summarize and Chat with PDF send your document text to a server, and PPT to PDF uploads your file for conversion." } },
       { "@type": "Question", name: "Which PDF tools are most popular?", acceptedAnswer: { "@type": "Answer", text: "The most used tools on PDF Linx are PDF to Word converter, Word to PDF, Compress PDF, Merge PDF, Split PDF, OCR PDF, Protect PDF, Unlock PDF, Rotate PDF, and Sign PDF." } },
       { "@type": "Question", name: "How do I convert a PDF to Word without losing formatting?", acceptedAnswer: { "@type": "Answer", text: "Upload your PDF to the PDF to Word converter on PDF Linx. The tool preserves fonts, tables, images, and layout in the converted DOCX file. For scanned PDFs, run OCR first to extract the text layer before converting." } },
       { "@type": "Question", name: "How do I merge or split a PDF online?", acceptedAnswer: { "@type": "Answer", text: "For merging: upload multiple PDF files, reorder them, and click Merge to download a single combined PDF. For splitting: upload one PDF, select the pages or page range you need, and download the extracted pages." } },
@@ -95,7 +95,7 @@ export default function FreePdfToolsPage() {
       emoji: "📄",
       desc: "Turn Word, Excel, PowerPoint, HTML, and image files into professional PDF documents.",
       tools: [
-        { label: "Word to PDF", href: "/word-to-pdf", emoji: "📄", desc: "Convert DOC and DOCX files to PDF. Layout, fonts, and tables preserved." },
+        { label: "Word to PDF", href: "/word-to-pdf", emoji: "📄", desc: "Convert DOCX files to PDF in your browser." },
         { label: "Excel to PDF", href: "/excel-pdf", emoji: "📊", desc: "Export XLS and XLSX spreadsheets to clean, print-ready PDF format." },
         { label: "PowerPoint to PDF", href: "/ppt-to-pdf", emoji: "📽️", desc: "Convert PowerPoint presentations to PDF — slides stay pixel-perfect." },
         { label: "Image to PDF", href: "/image-to-pdf", emoji: "🖼️", desc: "Combine JPG and PNG images into a single PDF. Supports batch upload." },
@@ -172,13 +172,13 @@ export default function FreePdfToolsPage() {
     { q: "Do I need to install any software to use these PDF tools?", a: "No. All PDF Linx tools work entirely online in your browser — just upload your file, process it, and download the result. No desktop software, no app download required." },
     { q: "How do I convert a PDF to Word without losing formatting?", a: "Upload your PDF to the PDF to Word converter. The tool preserves fonts, tables, images, and overall layout in the DOCX output. For scanned PDFs, run the OCR PDF tool first to extract the text layer before converting." },
     { q: "How do I reduce PDF file size for email or upload?", a: "Use the Compress PDF tool. Upload your file, select a compression level, and download the smaller version. PDF files can typically be reduced by 50–80% without significant quality loss." },
-    { q: "Can I convert Word, Excel, or PowerPoint files to PDF?", a: "Yes. PDF Linx supports Word to PDF (DOC and DOCX), Excel to PDF (XLS and XLSX), and PowerPoint to PDF (PPT and PPTX). All conversions preserve formatting, tables, and layout." },
+    { q: "Can I convert Word, Excel, or PowerPoint files to PDF?", a: "Yes. PDF Linx supports Word to PDF (DOCX), Excel to PDF (XLS and XLSX), and PowerPoint to PDF (PPT and PPTX). All conversions preserve formatting, tables, and layout." },
     { q: "What is OCR and when do I need it?", a: "OCR (Optical Character Recognition) converts scanned PDFs — which are image-based — into searchable and editable text. Use the OCR PDF tool when you cannot select or copy text in a PDF, which usually means it is a scanned document." },
     { q: "How do I secure a PDF with a password?", a: "Use the Protect PDF tool to add password encryption. If you already have permission to access a protected PDF and want to remove the password, use the Unlock PDF tool." },
     { q: "How do I repair a corrupted or damaged PDF?", a: "Use the Repair PDF tool on PDFLinx. Upload the damaged file and the tool will attempt to reconstruct the internal PDF structure and recover your content. This works for many common types of PDF corruption." },
     { q: "How do I remove sensitive information from a PDF?", a: "Use the Redact PDF tool to permanently black out or delete sensitive text, images, and personal data from PDF documents. Unlike simply drawing a black box on top, redaction permanently removes the underlying data." },
     { q: "How do I rotate pages or sign a PDF online?", a: "Use Rotate PDF to fix sideways or upside-down pages — rotate by 90°, 180°, or 270°. Use Sign PDF to add a digital signature by drawing, typing, or uploading your signature image." },
-    { q: "Are my uploaded PDF files kept private?", a: "PDF Linx is designed with privacy in mind. Many tools process files locally in your browser without any server upload. Files that are uploaded for processing are not stored permanently." },
+    { q: "Are my uploaded PDF files kept private?", a: "Most tools process files inside your browser, so nothing is uploaded. AI Summarize and Chat with PDF send your document text to a server, and PPT to PDF uploads your file for conversion." },
   ];
 
   return (
@@ -751,7 +751,7 @@ export default function FreePdfToolsPage() {
         </div>
 
         <p style={{ fontSize: 13, color: "#aaa", textAlign: "center", padding: "1rem 2rem 3rem" }}>
-          All PDF Linx tools work online without installation. Files are processed securely and not stored permanently.
+          All PDF Linx tools work online without installation. Most run in your browser; AI Summarize, Chat with PDF and PPT to PDF use a server.
         </p>
 
       </main>

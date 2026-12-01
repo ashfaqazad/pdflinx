@@ -32,7 +32,7 @@ const tools = [
     },
     {
         title: "Word to PDF",
-        desc: "Convert DOC and DOCX files to professional PDF format. Layout stays pixel-perfect on every device.",
+        desc: "Convert DOCX files to PDF in your browser.",
         link: "/word-to-pdf",
         icon: <FileSpreadsheet className="w-5 h-5" />,
         bg: "#eff6ff", color: "#2563eb",
@@ -286,7 +286,7 @@ const reasons = [
     {
         emoji: "🛡️", bg: "#fff1ec",
         title: "Private by Design",
-        text: "Most tools run entirely in your browser, so your files never leave your device. The AI tools (AI Summarize and Chat with PDF) send the text of your document to a server for AI processing.",
+        text: "Most tools run entirely in your browser, so your files never leave your device. The exceptions: AI Summarize and Chat with PDF send your document text to a server, and PPT to PDF uploads your file for conversion.",
         
     },
     {
@@ -347,13 +347,12 @@ export default function HomeContent() {
                     </span>
 
                     <h1 className={styles.heroTitle}>
-                        Convert, Edit &amp; Manage PDFs<br />
-                        <em>Fast, Free &amp; Secure</em>
+                        Convert PDF Files for Free<br />
+                        <em>Fast, Simple &amp; Online</em>
                     </h1>
 
                     <p className={styles.heroSub}>
-                        Free online PDF tools to convert, merge, split, compress, and edit PDF files.
-                        Fast, secure, and easy to use — no signup required.
+                        Free PDF tools online to merge, split, compress, edit and convert documents. Easy to use, with no signup required.
                     </p>
 
                     <div className={styles.heroPills}>
@@ -402,7 +401,7 @@ export default function HomeContent() {
                     <p className={styles.eyebrow}>PDF Toolkit</p>
                     <h2 className={styles.secTitle}>All Free PDF Tools</h2>
                     <p className={styles.secSub}>
-                        Every tool you need to convert, organize and secure PDF documents —
+                        Every tool you need to convert, organize and protect PDF documents —
                         no software, no signup.
                     </p>
                 </div>
@@ -498,7 +497,7 @@ export default function HomeContent() {
                             Start Converting PDFs for <span>Free</span>
                         </h2>
                         <p className={styles.ctaText}>
-                            No account, no watermarks, no file size tricks. Just fast, secure PDF tools that work.
+                            No account, no watermarks, no file size tricks. Just fast PDF tools that work.
                         </p>
                     </div>
                     <div className={styles.ctaBtns}>

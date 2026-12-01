@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState, useRef, useEffect, useCallback } from "react";
 import {
   Crop,
@@ -1033,7 +1034,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours.
       </>
     ),
   },
@@ -1069,72 +1070,7 @@ seoSections: [
   },
 ],
 
-              faqs: [
-              {
-                q: "Is PDFLinx PDF cropping tool free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of pages you crop or how many times you use it.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your PDF and crop it instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Can I crop all pages of a PDF with the same settings?",
-                a: "Yes. Apply the same crop margins to all pages at once — ideal for scanned documents and books with consistent oversized margins throughout.",
-              },
-              {
-                q: "Can I crop individual pages differently?",
-                a: "Yes. Set different crop areas for different pages in the same session — useful for mixed-content PDFs where different pages need different cropping.",
-              },
-              {
-                q: "How do I set the crop area?",
-                a: "Drag the crop handles on the page preview to define the area you want to keep, or enter precise margin values for top, bottom, left, and right sides independently.",
-              },
-              {
-                q: "Is the crop permanent in the output PDF?",
-                a: "Yes. The crop is applied permanently — the defined page area is what every page shows in all PDF viewers after download.",
-              },
-              {
-                q: "Will cropping reduce the file size of my PDF?",
-                a: "It depends on the PDF type. For scanned PDFs where pages are images, removing large whitespace areas reduces file size meaningfully. For standard PDFs, cropping hides content at the edges but may not reduce file size significantly — use our PDF Compress tool for that.",
-              },
-              {
-                q: "Can I crop a PDF to a specific page size — like A4 or Letter?",
-                a: "Yes. Enter the exact margin values needed to trim the page to your required dimensions — useful for standardizing mixed-size pages in a single PDF.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the cropped PDF?",
-                a: "No watermarks, ever. Your cropped PDF is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — the crop handles work on touchscreens too. No app needed.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: "Up to 50 MB per file. For very large PDFs, try splitting first using our free PDF Split tool, crop each part, then merge them back.",
-              },
-              {
-                q: "Can I crop a password-protected PDF?",
-                a: "You need to unlock the PDF first. Use our free PDF Unlock tool to remove the password, then crop the pages.",
-              },
-              {
-                q: "What is the difference between Crop PDF and Edit PDF?",
-                a: "Crop PDF trims the outer dimensions of pages — removing margins and whitespace. Edit PDF adds new content on top of existing pages. Use Crop to resize pages, use Edit to annotate or add content.",
-              },
-              {
-                q: "How long does PDF cropping take?",
-                a: "Most operations complete within 5 to 15 seconds depending on file size and number of pages.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for cropping PDFs?",
-                a: "Yes — PDFLinx offers precise margin control with no watermark, no daily limits, and no account required. iLovePDF and Smallpdf restrict advanced page editing behind paid plans.",
-              },
-            ],
+              faqs: TOOL_FAQS["crop-pdf"],
 
             ctaTitle: (
               <>

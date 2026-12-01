@@ -3,6 +3,16 @@ import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/siteSchema";
 
 export const metadata = {
+  title: { absolute: "PDFLinx - Free PDF Tools Online" },
+  description: "Convert PDF files for free with PDFLinx: free PDF tools online to convert, merge, split and compress. Most run in your browser. No signup.",
+  openGraph: {
+    title: "PDFLinx - Free PDF Tools Online",
+    description: "Convert PDF files for free with PDFLinx: free PDF tools online to convert, merge, split and compress. Most run in your browser. No signup.",
+    url: "https://pdflinx.com/",
+    siteName: "PDF Linx",
+    images: [{ url: "/og/pdflinx-og.png", width: 1200, height: 630, alt: "PDFLinx - Free PDF Tools Online" }],
+    type: "website",
+  },
   alternates: {
     canonical: "https://pdflinx.com/",
   },

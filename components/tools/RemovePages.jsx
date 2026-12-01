@@ -509,7 +509,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. This is especially important when removing confidential or sensitive pages from business or legal documents. If your document is password protected, use our <a href="/unlock-pdf" className="text-blue-600 hover:underline font-medium">Unlock PDF tool</a> first. If your uploaded file has corruption issues, try our <a href="/repair-pdf" className="text-blue-600 hover:underline font-medium">Repair PDF tool</a> to fix it before processing.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. This is especially important when removing confidential or sensitive pages from business or legal documents. If your document is password protected, use our <a href="/unlock-pdf" className="text-blue-600 hover:underline font-medium">Unlock PDF tool</a> first. If your uploaded file has corruption issues, try our <a href="/repair-pdf" className="text-blue-600 hover:underline font-medium">Repair PDF tool</a> to fix it before processing.
       </>
     ),
   },
@@ -550,7 +550,7 @@ seoSections: [
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

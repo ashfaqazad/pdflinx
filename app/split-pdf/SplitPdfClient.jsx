@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Scissors, GitMerge,
@@ -48,7 +49,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ All pages in ZIP",
   "✓ Works on all devices",
@@ -896,10 +897,9 @@ export default function SplitPdf({ seo }) {
 
             heroTitle: (
               <>
-                Split PDF Online —{" "}
+                PDF Splitter —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  Extract & Separate Pages Free
-                </em>
+                  Split PDF Pages Free Online </em>
               </>
             ),
             heroDescription:
@@ -1076,7 +1076,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security. Need to protect confidential extracted pages? Secure them with our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours. Need to protect confidential extracted pages? Secure them with our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
       </>
     ),
   },
@@ -1098,60 +1098,7 @@ seoSections: [
   },
 ],
 
-            faqs: [
-              {
-                q: "Is PDFLinx PDF splitter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on how many times you can split or how many pages you extract.",
-              },
-              {
-                q: "Can I split a PDF into individual pages?",
-                a: "Yes. Choose the 'Split every page' option and each page of your PDF will be saved as a separate PDF file, all packaged in a ZIP for easy download.",
-              },
-              {
-                q: "Can I extract a specific page range from a PDF?",
-                a: "Yes. Enter the page range you need — for example 1-5 or 3, 7, 12 — and PDFLinx will extract exactly those pages as a new PDF.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your file and split instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Will the quality of my PDF be reduced after splitting?",
-                a: "No. PDFLinx splits files without any compression or quality loss. All pages, images, fonts, and formatting are preserved exactly as in the original.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the split PDF?",
-                a: "No watermarks, ever. Your split PDF files are 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "What is the maximum file size I can upload?",
-                a: "Up to 50 MB per file. For very large PDFs, try compressing the file first using our free PDF Compress tool before splitting.",
-              },
-              {
-                q: "Can I split a password-protected PDF?",
-                a: "You need to unlock the PDF first before splitting. Use our free PDF Unlock tool to remove the password, then split it.",
-              },
-              {
-                q: "How will my split files be downloaded?",
-                a: "If you split into multiple files, they will be packaged into a single ZIP file for easy download. If you extract a single page range, it downloads as one PDF directly.",
-              },
-              {
-                q: "How long does splitting take?",
-                a: "Most splits complete within 5 to 15 seconds depending on file size and number of pages.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free splitting?",
-                a: "Yes — PDFLinx offers unlimited free splits with custom page range support, no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict advanced splitting behind paid plans.",
-              },
-            ],
+            faqs: TOOL_FAQS["split-pdf"],
 
             ctaTitle: (
               <>

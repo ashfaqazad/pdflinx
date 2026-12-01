@@ -606,7 +606,7 @@ export default function About() {
                 Your files stay <span style={{ color: "#1A7F5A" }}>yours</span>
               </h3>
               <p style={{ fontSize: 13.5, color: "#3D3D3D", lineHeight: 1.75 }}>
-                Many tools run locally inside your browser — files never leave your device. For server-side tools, we're transparent. No sneaky selling.
+                Most tools run locally inside your browser, so those files never leave your device. AI Summarize, Chat with PDF and PPT to PDF use a server, and we say so. No sneaky selling.
               </p>
             </div>
           </div>

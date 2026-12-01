@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import Script from "next/script";
 import { useState } from "react";
 import RelatedToolsSection from "@/components/RelatedTools";
@@ -54,7 +55,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Multiple images supported",
   "✓ Works on all devices",
@@ -815,8 +816,7 @@ export default function ImageToPdf({ seo }) {
               <>
                 Image to PDF Converter —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  JPG to PDF & PNG to PDF Free
-                </em>
+                  PNG to PDF & JPG to PDF Free </em>
               </>
             ),
             heroDescription:
@@ -825,13 +825,13 @@ export default function ImageToPdf({ seo }) {
 
 
             uploadTitle: "Drop your images here",
-            uploadSubtitle: "or click to browse — JPG, PNG, WebP, BMP, GIF supported",
+            uploadSubtitle: "or click to browse — JPG, PNG, WebP supported",
 
             trustPills: ["100% Free", "No Sign Up", "No Watermark"],
 
             noticeTitle: "Image to PDF Conversion",
             noticeItems: [
-              "Supports JPG, PNG, WebP, BMP, GIF",
+              "Supports JPG, PNG, WebP",
               "Multiple images → single PDF",
               "Drag to reorder before converting",
             ],
@@ -852,7 +852,7 @@ export default function ImageToPdf({ seo }) {
               {
                 n: "1",
                 title: "Upload Your Image Files",
-                desc: "Select one or multiple images from your device — JPG, PNG, WebP, BMP, or GIF. Drag and drop supported on all devices — mobile, tablet, and desktop.",
+                desc: "Select one or multiple images from your device — JPG, PNG, or WebP. Drag and drop supported on all devices — mobile, tablet, and desktop.",
                 color: "bg-blue-600",
               },
               {
@@ -881,7 +881,7 @@ seoSections: [
       "Free Image to PDF Converter — Convert JPG, PNG & WebP to PDF Online",
     text: (
       <>
-        Need to convert images to PDF? PDFLinx lets you convert JPG, PNG, WebP, BMP, and GIF images to PDF online for free — instantly and without any software installation. Whether you have a single photo or a batch of scanned documents, PDFLinx combines them into a clean, properly formatted PDF in seconds. If you ever need to extract images back from a document, try our <a href="/pdf-to-png" className="text-blue-600 hover:underline font-medium">PDF to PNG converter</a>. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
+        Need to convert images to PDF? PDFLinx lets you convert JPG, PNG, and WebP images to PDF online for free — instantly and without any software installation. Whether you have a single photo or a batch of scanned documents, PDFLinx combines them into a clean, properly formatted PDF in seconds. If you ever need to extract images back from a document, try our <a href="/pdf-to-png" className="text-blue-600 hover:underline font-medium">PDF to PNG converter</a>. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
       </>
     ),
   },
@@ -945,7 +945,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security. Need to protect confidential image documents? Secure them with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours. Need to protect confidential image documents? Secure them with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
       </>
     ),
   },
@@ -962,7 +962,7 @@ seoSections: [
     title: "Supported Image Formats",
     text: (
       <>
-        PDFLinx supports all common image formats for PDF conversion — JPG and JPEG for photographs, PNG for graphics and screenshots with transparency, WebP for modern web images, BMP for Windows bitmap files, and GIF for simple graphics. Read our blog guide on <a href="/blog/pdf-to-jpg-vs-png" className="text-blue-600 hover:underline font-medium">PDF to JPG vs PNG differences</a> or explore our roundup of the <a href="/blog/best-free-image-converter-tools" className="text-blue-600 hover:underline font-medium">best free image converter tools</a>.
+        PDFLinx supports the most common image formats for PDF conversion — JPG and JPEG for photographs, PNG for graphics and screenshots with transparency, and WebP for modern web images. Read our blog guide on <a href="/blog/pdf-to-jpg-vs-png" className="text-blue-600 hover:underline font-medium">PDF to JPG vs PNG differences</a> or explore our roundup of the <a href="/blog/best-free-image-converter-tools" className="text-blue-600 hover:underline font-medium">best free image converter tools</a>.
       </>
     ),
   },
@@ -976,60 +976,7 @@ seoSections: [
   },
 ],
 
-            faqs: [
-              {
-                q: "Is PDFLinx image to PDF converter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of images or conversions. Convert as many images as you need at zero cost.",
-              },
-              {
-                q: "Which image formats are supported?",
-                a: "PDFLinx supports JPG, JPEG, PNG, WebP, BMP, and GIF. For iPhone HEIC images, convert to JPG first before uploading.",
-              },
-              {
-                q: "Can I combine multiple images into one PDF?",
-                a: "Yes. Upload multiple images and they will all be combined into a single PDF — one image per page. Drag to reorder them before converting.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your images and convert instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Will image quality be reduced in the PDF?",
-                a: "No. PDFLinx preserves the original resolution and quality of every image. Your photos and scans will look exactly as sharp in the PDF as in the original files.",
-              },
-              {
-                q: "Can I change the order of images before converting?",
-                a: "Yes. After uploading, drag and drop the images to arrange them in the order you want. Each image becomes one page in the PDF in the order you set.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the PDF?",
-                a: "No watermarks, ever. Your converted PDF is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "What is the maximum file size per image?",
-                a: "Up to 10 MB per image and up to 100 MB combined for all images in a single conversion. For very large photos, compress them slightly before uploading.",
-              },
-              {
-                q: "How many images can I convert to PDF at once?",
-                a: "You can upload and combine as many images as you need in a single session. There is no fixed limit on the number of images.",
-              },
-              {
-                q: "How long does image to PDF conversion take?",
-                a: "Most conversions complete within 5 to 15 seconds depending on the number and size of images.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free image to PDF?",
-                a: "Yes — PDFLinx offers unlimited free conversions with no image count limit, no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict batch uploads behind paid plans.",
-              },
-            ],
+            faqs: TOOL_FAQS["image-to-pdf"],
 
             ctaTitle: (
               <>

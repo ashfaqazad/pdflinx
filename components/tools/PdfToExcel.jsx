@@ -52,7 +52,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch conversion",
   "✓ Works on all devices",
@@ -327,7 +327,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. All file transfers use encrypted HTTPS connections for complete security. Need extra privacy? You can <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">protect PDF with password</a>, or use <a href="/unlock-pdf" className="text-blue-600 hover:underline font-medium">Unlock PDF</a> if your financial source file is locked. If your file has corruption issues during upload, fix it with our <a href="/repair-pdf" className="text-blue-600 hover:underline font-medium">Repair PDF tool</a>.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. Need extra privacy? You can <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">protect PDF with password</a>, or use <a href="/unlock-pdf" className="text-blue-600 hover:underline font-medium">Unlock PDF</a> if your financial source file is locked. If your file has corruption issues during upload, fix it with our <a href="/repair-pdf" className="text-blue-600 hover:underline font-medium">Repair PDF tool</a>.
       </>
     ),
   },
@@ -381,7 +381,7 @@ seoSections: [
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents — especially important for financial and confidential data.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

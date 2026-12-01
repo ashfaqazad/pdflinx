@@ -981,14 +981,14 @@ export default function AddPageNumbers() {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. If you are handling confidential records, consider adding password protection with our{" "}
+                    Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. If you are handling confidential records, consider adding password protection with our{" "}
                     <a
                       href="/protect-pdf"
                       className="text-blue-600 hover:underline font-medium"
                     >
                       Protect PDF tool
                     </a>
-                    . All file transfers use encrypted HTTPS connections for complete security.
+                    .
                   </>
                 ),
               },
@@ -1059,7 +1059,7 @@ export default function AddPageNumbers() {
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

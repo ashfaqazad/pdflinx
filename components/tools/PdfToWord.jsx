@@ -1,6 +1,7 @@
 // components/tools/PdfToWord.jsx
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState } from "react";
 import {
   FileText,
@@ -93,7 +94,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Single & batch conversion",
   "✓ OCR for scanned PDFs",
@@ -102,40 +103,7 @@ const SIDEBAR_FEATURES = [
 
 // ✅ NEW — keyword-driven FAQs (Semrush research, Oct 2026).
 // Single source of truth: used by BOTH the FAQ schema (Script below) and the visible FAQ list.
-const NEW_FAQS = [
-  {
-    q: "How to convert PDF to Word on Mac?",
-    a: "Open Safari or Chrome on your Mac, go to PDFLinx PDF to Word, drop in your PDF, and click Convert to Word. Your editable DOCX downloads in seconds — no software, no signup, and no watermark. It works the same on MacBook Air, MacBook Pro, iMac, and Mac mini.",
-  },
-  {
-    q: "How do I convert a PDF file to a Word doc on a MacBook Air or MacBook Pro?",
-    a: "The steps are identical on every Mac: open a browser, upload the PDF to PDFLinx, click Convert to Word, and open the downloaded DOCX in Microsoft Word, Pages, or Google Docs. If the PDF is a scan or a photo-based document, turn on the OCR option before converting.",
-  },
-  {
-    q: "Can Preview on Mac convert PDF to Word?",
-    a: "No. Preview can annotate, merge, and export PDFs to image formats, but it cannot save a PDF as a Word (.docx) file. To change a PDF to Word on a Mac, use an online converter like PDFLinx, or open the PDF in Microsoft Word, which may shift complex layouts.",
-  },
-  {
-    q: "How to convert PDF to Word on iPhone?",
-    a: "Open Safari on your iPhone, go to PDFLinx PDF to Word, tap the upload area, and choose your PDF from the Files app or iCloud Drive. Tap Convert to Word, then download the DOCX — it is saved in your Files app, ready to open in Word or Google Docs. No app and no signup needed.",
-  },
-  {
-    q: "How can I edit a scanned PDF?",
-    a: "Upload the scanned PDF to PDFLinx PDF to Word, choose the OCR option, and click Convert to Word. OCR reads the text on the scanned pages and builds an editable DOCX you can change in Word or Google Docs. Results are best with clear, straight, well-lit scans, so check the text once after converting.",
-  },
-  {
-    q: "How to change a scanned document to Word?",
-    a: "Save the scanned document as a PDF (if it is a photo, first turn it into a PDF with the Image to PDF tool), upload it to PDFLinx, turn on OCR, and convert. You get a Word file with editable text. If the scan is blurry or tilted, rescan it first for more accurate text.",
-  },
-  {
-    q: "How to convert scanned PDF to text?",
-    a: "Convert the scanned PDF to Word with OCR enabled, then open the DOCX and copy the text or save it as a plain text file. OCR turns the words in the scanned page images into real, editable text.",
-  },
-  {
-    q: "How to copy text from a scanned PDF?",
-    a: "Text in a scanned PDF is just an image, so you cannot select or copy it directly. Convert the file to Word with OCR turned on, then copy the text from the DOCX. Double-check names, numbers, and special characters afterwards, because OCR can misread low-quality scans.",
-  },
-];
+
 // ─────────────────────────────────────────────────────
 
 export default function PdfToWord({ seo }) {
@@ -356,9 +324,9 @@ export default function PdfToWord({ seo }) {
               "Convert Multiple PDFs to Word"
             ) : (
               <>
-                PDF to Word Converter —{" "}
+                PDF to Word Free —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  Free, Online, OCR Supported
+                  Convert & Download DOCX
                 </em>
               </>
             ),
@@ -791,11 +759,7 @@ export default function PdfToWord({ seo }) {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your files are processed on secure servers and automatically
-                    deleted after 1 hour. We do not store, share, or access your
-                    documents at any point. PDFLinx is built with privacy-first
-                    principles — your data stays yours. All file transfers use
-                    encrypted HTTPS connections for complete security. Need to
+                    Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. Need to
                     protect sensitive files before sharing? Try our{" "}
                     <a
                       href="/protect-pdf"
@@ -900,236 +864,7 @@ export default function PdfToWord({ seo }) {
               },
             ],
 
-            faqs: [
-              {
-                q: "Is PDFLinx PDF to Word converter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of conversions. Convert as many PDFs as you need at zero cost.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your PDF and convert instantly — no email, no registration, no friction. You can convert PDF to Word without email or signup: there is no signup wall and no email request before you download your file.",
-              },
-              {
-                q: "Can I convert scanned PDFs to editable Word?",
-                a: (
-                  <>
-                    Yes. Enable the OCR option before converting — our OCR
-                    engine extracts text from scanned or image-based PDFs and
-                    produces a fully editable DOCX file. If you only need a
-                    searchable PDF instead of Word, use our free{" "}
-                    <a
-                      href="/ocr-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      OCR PDF tool
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "Will the original formatting be preserved after conversion?",
-                a: (
-                  <>
-                    Yes, for standard PDFs formatting is preserved very
-                    accurately — including text, tables, columns, and images.
-                    Scanned PDFs may have minor differences depending on scan
-                    quality, but overall structure is always maintained. If you
-                    mainly need table data, try{" "}
-                    <a
-                      href="/pdf-to-excel"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF to Excel
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "Can I convert multiple PDFs to Word at once?",
-                a: (
-                  <>
-                    Yes. Upload multiple PDF files and all converted Word
-                    documents will be automatically packed into a single ZIP
-                    file for easy download. Want one combined file instead?{" "}
-                    <a
-                      href="/merge-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      Merge your PDFs
-                    </a>{" "}
-                    first.
-                  </>
-                ),
-              },
-              {
-                q: "Does PDFLinx add any watermark?",
-                a: "No watermarks, ever. Your converted Word document is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: (
-                  <>
-                    Yes. Files are processed on secure servers over encrypted
-                    HTTPS and automatically deleted after 1 hour. We never
-                    store, share, or view your documents. For extra protection
-                    on sensitive files, you can{" "}
-                    <a
-                      href="/protect-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      add a password to your PDF
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "How do I convert PDF to Word without losing formatting?",
-                a: "Upload your PDF and click Convert — PDFLinx automatically preserves tables, fonts, images, and layout. For scanned PDFs, enable OCR first for best formatting accuracy. To convert PDF to Word and keep formatting, use the original text-based PDF, keep OCR off unless the pages are scanned, and click Enable Editing when Word opens the file.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: (
-                  <>
-                    Up to 10 MB per single file and up to 50 MB combined for
-                    batch uploads. For larger files, try{" "}
-                    <a
-                      href="/compress-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      compressing the PDF
-                    </a>{" "}
-                    or splitting it first using our free{" "}
-                    <a
-                      href="/split-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF Split tool
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "Why does Microsoft Word ask to Enable Editing after download?",
-                a: "This is a standard Word security prompt for downloaded files — completely safe and normal. Just click Enable Editing to start making changes to your document.",
-              },
-              {
-                q: "Can I convert password-protected PDFs?",
-                a: (
-                  <>
-                    You need to unlock the PDF first before uploading. Use our
-                    free{" "}
-                    <a
-                      href="/unlock-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF Unlock tool
-                    </a>{" "}
-                    to remove the password, then convert to Word.
-                  </>
-                ),
-              },
-              {
-                q: "What file format will I receive after conversion?",
-                a: (
-                  <>
-                    You will receive a .DOCX file — fully compatible with
-                    Microsoft Word, Google Docs, LibreOffice, and WPS Office.
-                    When you finish editing, you can turn it back into a PDF
-                    with{" "}
-                    <a
-                      href="/word-to-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      Word to PDF
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "How long does PDF to Word conversion take?",
-                a: "Most conversions complete within 10 to 30 seconds depending on file size and complexity. Scanned PDFs with OCR may take slightly longer.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free conversion?",
-                a: "Yes — PDFLinx offers unlimited free conversions with built-in OCR, no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict OCR and batch conversion behind paid plans.",
-              },
-
-              // ✅ NEW — keyword FAQs (Mac, iPhone, scanned/OCR)
-              ...NEW_FAQS,
-
-              // ---- Roman Urdu / Hindi FAQs ----
-              {
-                q: "PDF ko Word mein convert kaise kare?",
-                a: (
-                  <>
-                    Bohat aasan hai: 1) PDFLinx ke PDF to Word tool par apni PDF
-                    file upload karein. 2) Convert ka button dabayen. 3) Chand
-                    second mein Word (.docx) file tayyar ho jayegi, usay
-                    download kar lein. Na account chahiye, na koi software
-                    install karna parta hai. Agar sirf text chahiye to{" "}
-                    <a
-                      href="/pdf-to-text"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF to Text
-                    </a>{" "}
-                    bhi use kar sakte hain.
-                  </>
-                ),
-              },
-              {
-                q: "Mobile mein PDF ko Word mein kaise badlen?",
-                a: (
-                  <>
-                    Apne phone (Android ya iPhone) ke browser mein PDFLinx
-                    kholein, PDF file select karein aur Convert dabayen. Koi app
-                    download karne ki zarurat nahi. Convert hone ke baad .docx
-                    file seedha phone mein download ho jati hai, jise aap Word
-                    ya Google Docs mein khol sakte hain. File bari ho to pehle{" "}
-                    <a
-                      href="/compress-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF ki size kam karein
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                q: "Kya ye free hai, aur account banana parta hai?",
-                a: "Ji haan, bilkul free hai. Na account banana parta hai, na email dena parta hai, aur converted file par koi watermark bhi nahi lagta.",
-              },
-              {
-                q: "Scanned PDF ya Urdu PDF ko Word mein convert ho jati hai?",
-                a: (
-                  <>
-                    Scanned ya image wali PDF ke liye convert karne se pehle OCR
-                    ka option on karein. Urdu text wali PDF ke liye bhi OCR use
-                    karein. Natija scan ki quality par depend karta hai, aur
-                    Nastaliq jaisay font Word mein install na hon to text ki
-                    shakal badal sakti hai. Convert hone ke baad text ek baar
-                    zaroor check kar lein. Searchable PDF banane ke liye{" "}
-                    <a
-                      href="/ocr-pdf"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      OCR PDF
-                    </a>{" "}
-                    tool bhi hai.
-                  </>
-                ),
-              },
-            ],
+            faqs: TOOL_FAQS["pdf-to-word"],
 
             ctaTitle: (
               <>

@@ -89,7 +89,7 @@ export default function CompressPdfCore({ compact = false }) {
           Compress PDF Online (Free)
         </h2>
         <p style={{ fontSize: "11px", color: "#94a3b8", margin: 0 }}>
-          No signup · No watermark · Files deleted after 1 hour
+          No signup · No watermark · Files are uploaded to our server
         </p>
       </div>
 

@@ -52,7 +52,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Unlimited files",
   "✓ Works on all devices",
@@ -381,7 +381,7 @@ export default function MergePdf({ seo }) {
             noticeItems: [
               "Merge 2 to 20+ PDF files at once",
               "Original quality & page order preserved",
-              "Files deleted after 1 hour — 100% private",
+              "Merged in your browser, not uploaded",
             ],
 
             rating: "4.8/5",
@@ -437,8 +437,8 @@ export default function MergePdf({ seo }) {
                 desc: "Upload and merge 2 to 20+ PDF files in a single session. Ideal for combining invoices, reports, contracts, assignments, and scanned forms into one organized document.",
               },
               {
-                title: "Secure & Private — 256-bit SSL",
-                desc: "Your files are transferred over 256-bit SSL encryption and permanently deleted from our servers after 1 hour. We never store, share, or access your documents.",
+                title: "Private by Design",
+                desc: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
             ],
 
@@ -487,7 +487,7 @@ export default function MergePdf({ seo }) {
               },
               {
                 q: "Are my uploaded PDF files secure?",
-                a: "Yes. All files are transferred over 256-bit SSL encryption and automatically deleted from our servers after 1 hour. We do not store, share, or view your documents at any point. PDFLinx is GDPR-aware and privacy-first.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I merge PDF files on mobile?",
@@ -656,7 +656,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your uploaded PDF files are handled through PDFLinx's file processing system with privacy and security in mind. No account or email is required to use the PDF merger. All files are automatically deleted after processing. Explore all our document management features on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools homepage</a>.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. No account or email is required to use the PDF merger. Explore all our document management features on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools homepage</a>.
       </>
     ),
   },

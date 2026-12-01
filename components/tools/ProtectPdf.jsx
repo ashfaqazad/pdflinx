@@ -489,8 +489,8 @@ export default function ProtectPdf() {
               </>
             ),
             heroDescription:
-              "Password protect PDF online free — add AES-256 encryption to prevent unauthorized access instantly. Set open password and permissions password. No signup, files auto-deleted after processing.",
-            pills: ["AES-256 encryption", "Open & permissions password", "Files auto-deleted", "No signup"],
+              "Password protect PDF online free — add AES-256 encryption to prevent unauthorized access instantly. Set open password and permissions password. No signup, processed in your browser.",
+            pills: ["AES-256 encryption", "Open & permissions password", "Not uploaded", "No signup"],
 
 
             uploadTitle: "Drop your PDF here",
@@ -668,7 +668,7 @@ seoSections: [
     title: "Privacy and File Security — How PDFLinx Handles Your Document",
     text: (
       <>
-        Your files are processed on secure servers over encrypted HTTPS connections and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. The password you set is applied to the PDF file itself — PDFLinx does not record or store your password. After download, only someone with your password can open the protected file.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. The password you set is applied to the PDF file itself — PDFLinx does not record or store your password. After download, only someone with your password can open the protected file.
       </>
     ),
   },
@@ -720,7 +720,7 @@ seoSections: [
               },
               {
                 q: "Is my file secure and private during processing?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

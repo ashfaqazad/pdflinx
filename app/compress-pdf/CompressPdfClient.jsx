@@ -1,6 +1,7 @@
 "use client";
 
 // import { useState } from "react";
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { FileDown } from "lucide-react";
 import { useState, useRef, useMemo, useEffect } from "react";
 
@@ -80,7 +81,7 @@ const SIDEBAR_NOTICE = (
   <>
     <p className="text-sm font-semibold text-blue-800">ℹ️ Compression Info</p>
     <ul className="mt-3 list-disc space-y-2 pl-4 text-xs text-slate-600">
-      <li>Reduce file size up to 90%</li>
+      <li>Three compression levels</li>
       <li>Quality optimized automatically</li>
       <li>Best for email & uploads</li>
     </ul>
@@ -90,7 +91,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch compression",
   "✓ Works on all devices",
@@ -637,15 +638,14 @@ export default function CompressPdfClient() {
 
             heroTitle: (
               <>
-                Free PDF Compressor —{" "}
+                Free Compress PDF —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  Reduce PDF Size Online Instantly
-                </em>
+                  Reduce PDF Size Online </em>
               </>
             ),
 
             heroDescription:
-              "Compress PDF files online for free — no signup, no watermark, no software needed. Reduce PDF size to 100KB, 200KB, 500KB, or under 1MB for email, WhatsApp, government portals, visa applications, university submissions, and job portals. Preserves text quality and image clarity while dramatically shrinking file size. Works on Windows, Mac, Android, and iPhone — free online PDF compressor with no file size limit.",
+              "Compress PDF files online for free — no signup, no watermark, no software needed. Reduce PDF size to 100KB, 200KB, 500KB, or under 1MB for email, WhatsApp, government portals, visa applications, university submissions, and job portals. Preserves text quality and image clarity while dramatically shrinking file size. Works on Windows, Mac, Android, and iPhone — free online PDF compressor.",
 
             pills: [
               "Reduce PDF size",
@@ -654,7 +654,7 @@ export default function CompressPdfClient() {
               "Compress PDF for email",
               "Batch compression",
               "Works on mobile",
-              "No file size limit",
+              "Runs in your browser",
               "No watermark",
             ],
 
@@ -665,7 +665,7 @@ export default function CompressPdfClient() {
 
             noticeTitle: "PDF Compressor",
             noticeItems: [
-              "Compress PDF without losing quality",
+              "Compress PDF with text kept sharp",
               "Batch PDFs supported",
               "No email or account required",
             ],
@@ -699,7 +699,7 @@ export default function CompressPdfClient() {
               },
             ],
 
-            whyTitle: "Why Use PDFLinx Free PDF Compressor?",
+            whyTitle: "A Simple PDF Optimizer to Reduce PDF Size",
 
             whyPoints: [
               {
@@ -711,7 +711,7 @@ export default function CompressPdfClient() {
                 desc: "Need to get under 100KB, 200KB, 500KB, or 1MB? Pick a compression level and check the result. Results depend on what is inside your PDF, so you may need a stronger level for strict visa, government, or job portal limits.",
               },
               {
-                title: "Compress Without Losing Quality",
+                title: "Text Stays Sharp",
                 desc: "Smart compression engine reduces file size while keeping text sharp, images clear, and layout intact — perfect for professional and official documents.",
               },
               {
@@ -723,8 +723,8 @@ export default function CompressPdfClient() {
                 desc: "Upload and compress multiple PDF files at once. Save time with bulk compression — ideal for reports, invoices, scanned forms, and large document collections.",
               },
               {
-                title: "Secure & Private — 256-bit SSL",
-                desc: "Your files are transferred over 256-bit SSL encryption and permanently deleted from our servers after 1 hour. We never store, share, or access your documents.",
+                title: "Private by Design",
+                desc: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 title: "No Watermark, Ever",
@@ -734,88 +734,7 @@ export default function CompressPdfClient() {
 
             faqTitle: "Compress PDF — Frequently Asked Questions",
 
-            faqs: [
-              {
-                q: "Is the PDF compressor free to use?",
-                a: "Yes. PDFLinx is a completely free PDF compressor with no hidden costs, no subscriptions, and no limits on how many PDF files you can compress. Compress unlimited PDFs for free.",
-              },
-              {
-                q: "How do I compress a PDF to 100KB?",
-                a: "Upload your PDF and click Compress. PDFLinx automatically optimizes the file. For very large or image-heavy documents, you may need to compress twice to reach 100KB. Re-upload the compressed output and compress again — this is the fastest way to reduce a PDF to 100KB or under without any software.",
-              },
-              {
-                q: "How do I compress a PDF to under 200KB or 500KB?",
-                a: "Upload your PDF and click Compress — most standard PDFs reduce to well under 200KB or 500KB in one step. For scanned or image-heavy PDFs, compress twice by re-uploading the output until you hit the required size limit.",
-              },
-              {
-                q: "How do I compress a PDF to under 1MB?",
-                a: "Upload your PDF and click Compress. PDFLinx automatically optimizes the file size. Most standard PDFs reduce to well under 1MB in seconds. For very large scanned documents, compress twice — re-upload the result and compress again.",
-              },
-              {
-                q: "Can I compress a PDF for a government portal or visa application?",
-                a: "Yes. PDFLinx can reduce PDF size to meet typical government portal and visa application limits — usually 100KB to 2MB. Upload your document, compress it, and check the output size. If you need a smaller size, simply re-upload and compress again until it meets the required limit.",
-              },
-              {
-                q: "Will compressing a PDF affect its quality?",
-                a: "PDFLinx is optimized to reduce file size while keeping text sharp, images clear, and layout fully readable. For most documents, quality remains visually identical after compression. Image-heavy or scanned PDFs may show minor differences at extreme zoom, but remain professional and printable.",
-              },
-              {
-                q: "How do I compress a PDF on iPhone for free?",
-                a: "Open PDFLinx in your iPhone browser (Safari or Chrome) — no app download needed. Tap the upload area, select your PDF from Files or Photos, tap Compress PDF, and download the compressed file directly to your iPhone. The fastest free PDF compressor for iOS.",
-              },
-              {
-                q: "How do I compress a PDF on Android?",
-                a: "Open PDFLinx in your Android browser (Chrome or Firefox). Tap the upload area, select your PDF, tap Compress PDF, and save the compressed file to your device. No app installation required — works directly in any Android browser.",
-              },
-              {
-                q: "How do I compress a PDF on Mac for free?",
-                a: "Open PDFLinx in Safari, Chrome, or Firefox on your Mac. Upload your PDF, click Compress, and download the smaller file. No software installation needed — works entirely in your browser. Free alternative to Adobe Acrobat's PDF optimizer on Mac.",
-              },
-              {
-                q: "How do I compress a PDF on Windows 10 or Windows 11?",
-                a: "Open PDFLinx in any browser on Windows — Chrome, Edge, or Firefox. Upload your PDF, click Compress PDF, and download the optimized file. No additional software or app needed. Works on Windows 10 and Windows 11.",
-              },
-              {
-                q: "Does PDFLinx add a watermark to compressed PDFs?",
-                a: "No. PDFLinx never adds watermarks. Your compressed PDF is 100% clean and professional — exactly as you uploaded it, just smaller in size.",
-              },
-              {
-                q: "How much can the PDF file size be reduced?",
-                a: "Compression results vary by content. Image-heavy or scanned PDFs often reduce by 60–80%. Text-only PDFs compress less but still meaningfully. A 10MB scanned document may compress to 2–3MB while remaining fully readable and printable.",
-              },
-              {
-                q: "Can I compress a scanned PDF file?",
-                a: "Yes. Scanned PDFs are image-based and are often the largest file types. PDFLinx is especially effective at compressing scanned PDFs — reducing file size significantly while keeping the scanned content readable and printable.",
-              },
-              {
-                q: "Can I compress multiple PDF files at once?",
-                a: "Yes. Batch compression is supported — upload multiple PDF files and compress them all in one session. Ideal for invoices, reports, scanned forms, or collections of documents.",
-              },
-              {
-                q: "Are my uploaded PDF files safe and private?",
-                a: "Yes. All files are transferred over 256-bit SSL encryption and automatically deleted from our servers after 1 hour. No account is needed, and we do not store, share, or access your documents at any point. PDFLinx is GDPR-aware and privacy-first.",
-              },
-              {
-                q: "What is the difference between compressing and reducing PDF size?",
-                a: "Compressing and reducing PDF size mean the same thing — making the file smaller. Some tools call it compression, others call it optimization, shrinking, or size reduction. PDFLinx does all of this in one step: it removes redundant data, optimizes embedded images, and shrinks the overall file size while preserving content quality.",
-              },
-              {
-                q: "What is the difference between lossy and lossless PDF compression?",
-                a: "Lossless compression removes redundant data (duplicate fonts, metadata) without any visible quality loss. Lossy compression additionally reduces image resolution and DPI, resulting in smaller files with minor visual differences. PDFLinx uses a balanced approach — primarily lossless techniques with smart image optimization — keeping your PDF visually clean while achieving significant size reduction.",
-              },
-              {
-                q: "Why is my PDF file so large and how do I fix it?",
-                a: "PDFs become large when they contain high-resolution scanned images, embedded fonts, unoptimized graphics, or high DPI settings. The easiest fix is to upload your PDF to PDFLinx and compress it — the tool automatically identifies and removes redundant data to reduce file size without affecting visible quality.",
-              },
-              {
-                q: "Do I need to install any software to compress a PDF?",
-                a: "No. Everything works directly in your browser — no downloads, no app installations, and no browser extensions required. PDFLinx PDF compressor is fully online and free.",
-              },
-              {
-                q: "What happens if I upload a very large PDF?",
-                a: "Large PDF files are supported. Processing time may vary depending on file size and content type, but most files complete in under a minute. For extremely large files, a stable internet connection is recommended during upload.",
-              },
-            ],
+            faqs: TOOL_FAQS["compress-pdf"],
 
             seoBadge: "Compress PDF Guide",
 
@@ -829,7 +748,7 @@ export default function CompressPdfClient() {
             //   {
             //     // Primary — co-targets "compress pdf", "pdf compressor", "reduce pdf size online"
             //     title:
-            //       "Free PDF Compressor — Compress PDF Online & Reduce PDF File Size Without Losing Quality",
+            //       "Free PDF Compressor — Compress PDF Online & Reduce PDF File Size With Sharp Text",
             //     text: "Need to shrink a PDF? PDFLinx is a free online PDF compressor that reduces PDF file size instantly while preserving text clarity, image quality, and layout. Compress PDF to 100KB, 200KB, 500KB, or under 1MB — directly in your browser. No signup, no watermark, and no software installation required. A fast and reliable free alternative to Adobe Acrobat, Smallpdf, and iLovePDF — without cost, daily limits, or file size restrictions.",
             //   },
             //   {
@@ -845,7 +764,7 @@ export default function CompressPdfClient() {
             //   },
             //   {
             //     // Semantic: "how to compress pdf without losing quality"
-            //     title: "How to Compress a PDF Without Losing Quality",
+            //     title: "How to Compress a PDF With Sharp Text",
             //     text: "The biggest concern with PDF compression is whether the document will still look professional after size reduction. PDFLinx uses intelligent compression that targets redundant image data, duplicate embedded fonts, and unused metadata — the parts of a PDF that take up space but are invisible to the reader. Text sharpness is never degraded. Images are optimized at a balanced quality level that remains clear on screen and in print. For most documents — resumes, reports, forms, and presentations — the compressed output is visually identical to the original. For scanned PDFs, PDFLinx smartly adjusts image DPI to reduce size while maintaining readability.",
             //   },
             //   {
@@ -858,7 +777,7 @@ export default function CompressPdfClient() {
             //     // Long-tail: "compress pdf for email whatsapp portals"
             //     title:
             //       "Reduce PDF File Size for Email, WhatsApp, Telegram, and Online Portals",
-            //     text: "Most email providers limit attachments to 10–25MB. Compress your PDF below the limit and send it instantly via Gmail, Outlook, or Yahoo Mail. Compressed PDFs also load faster on mobile networks — ideal for WhatsApp and Telegram sharing where large files delay delivery. For online portals requiring PDFs under 500KB, 200KB, or 100KB, PDFLinx reduces your file to meet the exact size requirement without reprinting, rescanning, or any software.",
+            //     text: "Most email providers limit attachments to 10–25MB. Compress your PDF below the limit and send it instantly via Gmail, Outlook, or Yahoo Mail. Compressed PDFs also load faster on mobile networks — ideal for WhatsApp and Telegram sharing where large files delay delivery. For online portals requiring PDFs under 500KB, 200KB, or 100KB, PDFLinx can often get your file under the limit without reprinting, rescanning, or any software.",
             //   },
             //   {
             //     // Long-tail: "compress pdf for government portals visa applications"
@@ -874,8 +793,8 @@ export default function CompressPdfClient() {
             //   },
             //   {
             //     // Trust + privacy — 256-bit SSL + GDPR
-            //     title: "Privacy and File Security — 256-bit SSL Encryption",
-            //     text: "Your uploaded PDF files are transferred over 256-bit SSL encryption and processed on secure servers. Files are automatically deleted after 1 hour — we do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles and is GDPR-aware. No account or email is required to use the free PDF compressor. Your files stay completely private from upload to download.",
+            //     title: "Privacy — Compression Happens in Your Browser",
+            //     text: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. No account or email is required to use the free PDF compressor.",
             //   },
             // ],
 
@@ -883,7 +802,7 @@ export default function CompressPdfClient() {
               {
                 // Primary — co-targets "compress pdf", "pdf compressor", "reduce pdf size online"
                 title:
-                  "Free PDF Compressor — Compress PDF Online & Reduce PDF File Size Without Losing Quality",
+                  "Free PDF Compressor — Compress PDF Online & Reduce PDF File Size With Sharp Text",
                 text: (
                   <>
                     Need to shrink a PDF? PDFLinx is a free online PDF
@@ -960,7 +879,7 @@ export default function CompressPdfClient() {
               },
               {
                 // Semantic: "how to compress pdf without losing quality"
-                title: "How to Compress a PDF Without Losing Quality",
+                title: "How to Compress a PDF With Sharp Text",
                 text: (
                   <>
                     The biggest concern with PDF compression is whether the
@@ -1071,16 +990,12 @@ export default function CompressPdfClient() {
               },
               {
                 // Trust + privacy — 256-bit SSL + GDPR
-                title: "Privacy and File Security — 256-bit SSL Encryption",
+                title: "Privacy — Compression Happens in Your Browser",
                 text: (
                   <>
-                    Your uploaded PDF files are transferred over 256-bit SSL
-                    encryption and processed on secure servers. Files are
-                    automatically deleted after 1 hour — we do not store, share,
-                    or access your documents at any point. PDFLinx is built with
-                    privacy-first principles and is GDPR-aware. No account or
-                    email is required to use the free PDF compressor. Your files
-                    stay completely private from upload to download.
+                    Your files are processed inside your browser. They are not
+                    uploaded to a server and do not leave your device. No account
+                    or email is required to use the free PDF compressor.
                   </>
                 ),
               },

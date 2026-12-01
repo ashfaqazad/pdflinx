@@ -576,7 +576,7 @@ export default function RepairPdf() {
                             },
                             {
                                 title: "Privacy and File Security",
-                                text: "Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security.",
+                                text: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours.",
                             },
                             {
                                 title: "What to Do If the PDF Cannot Be Fully Repaired",
@@ -619,7 +619,7 @@ export default function RepairPdf() {
                             },
                             {
                                 q: "Is my file secure and private?",
-                                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
                             },
                             {
                                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

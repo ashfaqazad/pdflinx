@@ -1,6 +1,7 @@
 
 // components/ToolFlow/UploadLandingStep.jsx
 "use client";
+import { PROCESSING_COPY } from "@/lib/processingCopy";
 import { useEffect, useRef, useState } from "react";
 import { renderWithLinks } from "@/utils/renderWithLinks";
 import JsonLd from "@/components/JsonLd";
@@ -63,9 +64,9 @@ const defaultFaqs = [
   { q: "Is PDFLinx PDF to Word converter free?", a: "Yes, completely free. No hidden fees, no premium plan required. You can convert as many PDFs as you like without paying anything." },
   { q: "Can I convert scanned PDFs?", a: "Yes! Enable the OCR option before converting. Our OCR engine will extract text from image-based PDFs and create a fully editable Word document." },
   { q: "Will formatting be preserved?", a: "For standard PDFs, formatting is preserved very accurately — including text, tables, columns, and images. Scanned PDFs may have slight variations depending on scan quality." },
-  { q: "Is my file secure?", a: "Absolutely. All files are processed over an encrypted connection and are automatically deleted from our servers after 1 hour. We never share or store your documents." },
+  { q: "Is my file private?", a: PROCESSING_COPY.local.answer },
   { q: "Can I convert multiple PDFs at once?", a: "Yes! Upload multiple PDF files and they'll all be converted and packaged into a single ZIP file for easy download." },
-  { q: "What is the maximum file size?", a: "The maximum file size is 10 MB per file. For larger files, try compressing your PDF first using our free PDF Compress tool." },
+  { q: "Are very large files supported?", a: "Large files may be slow or fail on devices with little memory. Try compressing or splitting the PDF first." },
   { q: "Does PDFLinx add a watermark?", a: "No watermarks, ever. Your converted Word document is completely clean and ready to use or share as-is." },
   { q: "Do I need to sign up?", a: "No account is required. Upload your file and convert instantly." },
 ];
@@ -73,14 +74,14 @@ const defaultFaqs = [
 const defaultFeatures = [
   { icon: Zap, title: "Instant Conversion", desc: "Results in seconds", iconColor: "text-amber-500", bgColor: "bg-amber-50" },
   { icon: Target, title: "High Accuracy", desc: "Clean output quality", iconColor: "text-violet-500", bgColor: "bg-violet-50" },
-  { icon: ShieldCheck, title: "Secure Files", desc: "Auto-deleted after processing", iconColor: "text-emerald-500", bgColor: "bg-emerald-50" },
+  { icon: ShieldCheck, title: PROCESSING_COPY.local.featureTitle, desc: PROCESSING_COPY.local.featureDesc, iconColor: "text-emerald-500", bgColor: "bg-emerald-50" },
   { icon: MonitorSmartphone, title: "Works Everywhere", desc: "Desktop, tablet, mobile", iconColor: "text-orange-500", bgColor: "bg-orange-50" },
   { icon: Infinity, title: "100% Free", desc: "No hidden fees", iconColor: "text-rose-500", bgColor: "bg-rose-50" },
 ];
 
 const defaultWhyItems = [
   { icon: LayoutTemplate, title: "Clean Formatting", desc: "Your converted file looks exactly like the original — text, tables, and images preserved.", iconColor: "text-blue-500", bgColor: "bg-blue-50" },
-  { icon: Lock, title: "Private & Secure", desc: "Files are processed on secure servers and automatically deleted after 1 hour.", iconColor: "text-violet-500", bgColor: "bg-violet-50" },
+  { icon: Lock, title: "Private by Design", desc: PROCESSING_COPY.local.answer, iconColor: "text-violet-500", bgColor: "bg-violet-50" },
   { icon: UserPlus, title: "No Sign Up Required", desc: "Use instantly without registration. No email, no account, no friction whatsoever.", iconColor: "text-orange-500", bgColor: "bg-orange-50" },
   { icon: Gift, title: "Free Forever", desc: "No hidden fees, no premium tiers. Convert as many PDFs as you need at zero cost.", iconColor: "text-pink-500", bgColor: "bg-pink-50" },
   { icon: MonitorSmartphone, title: "Works Everywhere", desc: "Desktop, tablet, mobile — use PDFLinx directly in your browser on any device or OS.", iconColor: "text-teal-500", bgColor: "bg-teal-50" },
@@ -105,7 +106,7 @@ const defaultStats = [
   { icon: Infinity, num: "Free", label: "Forever, No Cost" },
   { icon: Zap, num: "Instant", label: "No Signup Needed" },
   { icon: Timer, num: "<30s", label: "Avg. Processing Time" },
-  { icon: ShieldCheck, num: "256-bit", label: "SSL Encrypted" },
+  { icon: ShieldCheck, num: "No", label: "Watermark Added" },
 ];
 
 /* ─────────────────────────────────────────
@@ -347,7 +348,7 @@ function RevealOnScroll({ children, delay = 0 }) {
 //         </ul>
 //       </div>
 
-//       <p className="mt-3 text-xs text-stone-400">🔒 Your files are auto-deleted after 1 hour</p>
+//       <p className="mt-3 text-xs text-stone-400">{PROCESSING_COPY[content?.processing || "local"].note}</p>
 //     </div>
 //   );
 // }
@@ -435,10 +436,7 @@ function HeroUploadBox({ onFilesSelect, accept, multiple, uploadTitle, uploadSub
       {/* Meta row */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
         <span className="flex items-center gap-1 text-xs text-stone-400">
-          <Timer className="h-3.5 w-3.5" /> Multiple files up to 1 min
-        </span>
-        <span className="flex items-center gap-1 text-xs text-stone-400">
-          <Layers className="h-3.5 w-3.5" /> Max 10 MB · Single · Multiple · ZIP
+          <Layers className="h-3.5 w-3.5" /> {multiple ? "Single or multiple files" : "One file at a time"}
         </span>
       </div>
 
@@ -461,7 +459,7 @@ function HeroUploadBox({ onFilesSelect, accept, multiple, uploadTitle, uploadSub
         </ul>
       </div>
 
-      <p className="mt-3 text-xs text-stone-400">🔒 Your files are auto-deleted after 1 hour</p>
+      <p className="mt-3 text-xs text-stone-400">{PROCESSING_COPY[content?.processing || "local"].note}</p>
     </div>
   );
 }
@@ -676,7 +674,7 @@ function SeoSection({
 
           <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-500">
             {description ||
-              "Convert standard and scanned PDF files into editable Word documents with a clean, simple, and secure experience."}
+              "Convert standard and scanned PDF files into editable Word documents with a clean and simple experience."}
           </p>
         </div>
         
@@ -995,12 +993,19 @@ export default function UploadLandingStep({
   /* resolve all data with content overrides */
   const relatedTools = content?.relatedTools || defaultRelatedTools;
   const faqs = content?.faqs || defaultFaqs;
-  const features = content?.features || defaultFeatures;
-  const whyItems = content?.whyItems || defaultWhyItems;
+  const processing = content?.processing || "local";
+  const copy = PROCESSING_COPY[processing];
+  // the default cards say "local"; AI and server tools must not inherit that claim
+  const features = content?.features || defaultFeatures.map((item) =>
+    item.icon === ShieldCheck ? { ...item, title: copy.featureTitle, desc: copy.featureDesc } : item
+  );
+  const whyItems = content?.whyItems || defaultWhyItems.map((item) =>
+    item.icon === Lock && processing !== "local" ? { ...item, title: "Where Your File Goes", desc: copy.answer } : item
+  );
   const stats = content?.stats || defaultStats;
 
   const howToSteps = content.howToSteps || [
-    { n: "1", title: "Upload your PDF", desc: "Drag & drop or click to upload. Supports single files, batch PDFs, and ZIP archives up to 10 MB.", color: "bg-blue-600" },
+    { n: "1", title: "Upload your PDF", desc: "Drag & drop or click to upload. Supports single files and batches of PDFs.", color: "bg-blue-600" },
     { n: "2", title: "Enable OCR if needed", desc: "For scanned or image-based PDFs, enable OCR to extract text and preserve formatting accurately.", color: "bg-violet-600" },
     { n: "3", title: "Download DOCX or ZIP", desc: "Single files download as DOCX. Multiple files are packed into a ZIP with all converted documents.", color: "bg-emerald-600" },
   ];

@@ -52,8 +52,22 @@ export default function PrivacyPolicy() {
         <h2 className="text-xl font-semibold mt-6 mb-2">Information We Collect</h2>
         <p className="mb-4">
           We may collect basic information such as browser type, device details,
-          and anonymous usage statistics to improve our website. When you contact
-          us through forms, we may collect your name and email address.
+          and anonymous usage statistics to improve our website. When you use
+          our contact form, the name, email address, topic and message you enter are sent to us.
+        </p>
+
+        <h2 className="text-xl font-semibold mt-6 mb-2">Your Files</h2>
+        <p className="mb-4">
+          Most of our tools process your files inside your browser. Those files are not uploaded to a server and do not leave your device.
+        </p>
+        <p className="mb-4">
+          AI Summarize and Chat with PDF read your document in your browser, then send its text (for chat, your question and the matching passages) to our server and to Groq, a third-party AI service, to produce the result.
+        </p>
+        <p className="mb-4">
+          PPT to PDF uploads your presentation to our conversion server. The embeddable compress, merge, split, image to PDF, PDF to JPG and PDF to Word widgets also upload files to a server.
+        </p>
+        <p className="mb-4">
+          Please avoid using the server-based features for confidential documents.
         </p>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">How We Use Your Information</h2>
@@ -66,14 +80,12 @@ export default function PrivacyPolicy() {
 
         <h2 className="text-xl font-semibold mt-6 mb-2">Analytics</h2>
         <p className="mb-4">
-          We use Histats, a visitor analytics service, to collect anonymous visit
-          counts and basic traffic data. No personal data is stored or shared through
-          this service.
+          We use Google Analytics to understand how visitors use the site, such as which pages are visited and what kind of device is used. Google Analytics uses cookies, and the data is processed by Google.
         </p>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">Cookies</h2>
         <p className="mb-4">
-          We use cookies to improve website performance and to display relevant
+          We use cookies, including Google Analytics cookies, to measure and improve website performance and to display relevant
           advertisements through Google AdSense. You can disable cookies in your
           browser settings at any time.
         </p>

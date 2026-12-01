@@ -54,7 +54,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch extraction",
   "✓ Works on all devices",
@@ -362,7 +362,7 @@ export default function PdfToText({ seo }) {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security. This is especially important when extracting text from confidential legal, financial, or business documents.
+                    Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours. This is especially important when extracting text from confidential legal, financial, or business documents.
                   </>
                 ),
               },
@@ -428,7 +428,7 @@ export default function PdfToText({ seo }) {
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState } from "react";
 import Script from "next/script";
 import { useProgressBar } from "@/hooks/useProgressBar";
@@ -51,7 +52,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch conversion",
   "✓ Works on all devices",
@@ -306,7 +307,7 @@ const handleConvert = async () => {
 
             // heroTitle: (
             //   <>
-            //     PDF to JPG Converter —{" "}
+            //     PDF to JPG Converter Free —{" "}
             //     <em className="font-bold text-[#e8420a] sm:italic">
             //       Free, Online, High Quality
             //     </em>
@@ -328,8 +329,7 @@ const handleConvert = async () => {
               <>
                 PDF to JPG Converter —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  High Quality, Free Online
-                </em>
+                  High Quality Images </em>
               </>
             ),
             heroDescription:
@@ -518,7 +518,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. All file transfers use encrypted HTTPS connections for complete security. If your PDF is locked, use our{" "}
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. If your PDF is locked, use our{" "}
         <a
           href="/unlock-pdf"
           className="text-blue-600 hover:underline font-medium"
@@ -584,60 +584,7 @@ seoSections: [
   },
 ],
 
-            faqs: [
-              {
-                q: "Is PDFLinx PDF to JPG converter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of pages or conversions. Convert as many PDFs as you need at zero cost.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your PDF and convert instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Will each page become a separate JPG image?",
-                a: "Yes. Each page of your PDF is converted into one individual JPG image. A single-page PDF gives you one JPG. A multi-page PDF gives you one JPG per page, all packaged in a ZIP.",
-              },
-              {
-                q: "What resolution are the output JPG images?",
-                a: "PDFLinx renders JPG images at high resolution by default — sharp enough for screen use, presentations, and standard printing. A high-resolution option is also available for larger, sharper output.",
-              },
-              {
-                q: "How will multi-page PDFs be downloaded?",
-                a: "Multi-page PDFs are converted to one JPG per page and packaged into a single ZIP file for easy download. Single-page PDFs download as one JPG directly.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the JPG images?",
-                a: "No watermarks, ever. Your converted JPG images are 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: "Up to 20 MB per file. For larger PDFs, try splitting the file first using our free PDF Split tool, then convert each part separately.",
-              },
-              {
-                q: "Can I convert a password-protected PDF to JPG?",
-                a: "You need to unlock the PDF first. Use our free PDF Unlock tool to remove the password, then convert to JPG.",
-              },
-              {
-                q: "What is the difference between PDF to JPG and PDF to PNG?",
-                a: "JPG uses compression and produces smaller file sizes — ideal for photos, sharing, and general use. PNG is lossless with larger file sizes — better for text-heavy documents or content needing sharp edges. PDFLinx offers both options.",
-              },
-              {
-                q: "How long does PDF to JPG conversion take?",
-                a: "Most conversions complete within 5 to 20 seconds depending on file size and the number of pages.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free PDF to JPG?",
-                a: "Yes — PDFLinx offers unlimited free conversions with high-resolution output, no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict resolution and batch conversion behind paid plans.",
-              },
-            ],
+            faqs: TOOL_FAQS["pdf-to-jpg"],
 
             ctaTitle: (
               <>

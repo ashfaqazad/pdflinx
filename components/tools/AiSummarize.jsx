@@ -244,6 +244,7 @@ export default function AiSummarize({ seo }) {
 
         uploadLanding={{
           content: {
+            processing: "ai",
             relatedTools: DONE_LINKS,
             eyebrow: "AI PDF SUMMARIZER",
 

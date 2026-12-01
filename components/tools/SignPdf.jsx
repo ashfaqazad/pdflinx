@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useRef, useState, useEffect, useCallback } from "react";
 import RelatedToolsSection from "@/components/RelatedTools";
 import Script from "next/script";
@@ -568,105 +569,7 @@ function ThumbnailStrip({
   );
 }
 
-const SIGN_PDF_FAQS = [
-  {
-    q: "Is the PDFLinx digital signature tool free?",
-    a: "Yes. PDFLinx is a completely free digital signature tool — no hidden costs, no subscriptions, and no limits on how many PDFs you can sign. Create a free digital signature and add it to unlimited PDFs.",
-  },
-  {
-    q: "How do I create a free digital signature online?",
-    a: "Upload your PDF to PDFLinx, then use the drawing canvas to draw your signature with your mouse, trackpad, or finger on touchscreen. Alternatively, upload a PNG or JPG image of your handwritten signature. Position it on the PDF using the live preview and download the signed document instantly — no account required.",
-  },
-  {
-    q: "Can I create a digital signature for free without software?",
-    a: "Yes. PDFLinx works entirely in your browser — no software, no app, and no browser extension required. Create a free digital signature online and sign any PDF instantly without installing anything.",
-  },
-  {
-    q: "How do I sign a PDF on iPhone for free?",
-    a: "Open PDFLinx in your iPhone browser (Safari or Chrome) — no app download needed. Tap the upload area, select your PDF from Files, draw or upload your signature using touch, position it on the live preview, and download the signed PDF to your iPhone instantly. The fastest free digital signature tool for iOS.",
-  },
-  {
-    q: "How do I sign a PDF on Android for free?",
-    a: "Open PDFLinx in your Android browser (Chrome or Firefox). Upload your PDF, draw your signature using your finger on the touchscreen or upload a signature image, position it, and download the signed PDF. No app installation required — works directly in any Android browser.",
-  },
-  {
-    q: "How do I sign a PDF on Mac for free?",
-    a: "Open PDFLinx in Safari, Chrome, or Firefox on your Mac. Upload your PDF, draw or upload your signature, position it on the live preview, and download the signed PDF. No software installation needed — completely free alternative to Adobe Acrobat Sign on Mac.",
-  },
-  {
-    q: "How do I sign a PDF on Windows 10 or Windows 11?",
-    a: "Open PDFLinx in any browser on Windows — Chrome, Edge, or Firefox. Upload your PDF, create your digital signature by drawing or uploading an image, position it, and download the signed PDF. No additional software needed. Works on Windows 10 and Windows 11.",
-  },
-  {
-    q: "Can I upload a signature image instead of drawing?",
-    a: "Yes. If you already have a scanned or photographed signature, upload any PNG or JPG image and it will be overlaid on your PDF exactly where you position it. Both drawing and image upload are supported.",
-  },
-  {
-    q: "Does PDFLinx add a watermark to signed PDFs?",
-    a: "No. PDFLinx never adds any watermark to your signed PDF. The output is 100% clean and professional — just your signature on the document, nothing else.",
-  },
-  {
-    q: "Is a digital signature the same as an e-signature?",
-    a: "Digital signature and e-signature (electronic signature) are often used interchangeably for online document signing. Both refer to adding a signature to a document electronically — without printing, signing by hand, and scanning. PDFLinx lets you create a free e-signature online in seconds.",
-  },
-  {
-    q: "Can I sign a multi-page PDF?",
-    a: (
-      <>
-        Yes. PDFLinx supports multi-page PDFs. You can select the specific page
-        where your signature needs to appear and position it precisely using the
-        live preview before downloading. If you need to rearrange or organize
-        pages first, try our{" "}
-        <a
-          href="/organize-pdf"
-          className="text-blue-600 hover:underline font-medium"
-        >
-          Organize PDF tool
-        </a>
-        .
-      </>
-    ),
-  },
-  {
-    q: "Are my uploaded PDF files secure?",
-    a: "Yes. All files are transferred over 256-bit SSL encryption and permanently deleted from our servers immediately after signing. We do not store, share, or view your documents at any point. PDFLinx is GDPR-aware and privacy-first.",
-  },
-  {
-    q: "Do I need to sign up to sign a PDF?",
-    a: "No. No account, no registration, and no email required. Sign PDF files instantly for free — completely anonymous.",
-  },
-  {
-    q: "Can I download my digital signature as an image?",
-    a: "The signed PDF is available for direct download immediately after signing. If you need the signature as a standalone image file, you can draw your signature, take a screenshot, and save it — or use the upload option with a pre-saved signature image for future use.",
-  },
-  {
-    q: "What is the difference between a digital signature and a handwritten signature?",
-    a: (
-      <>
-        A handwritten signature is a physical mark made with pen on paper. A
-        digital signature (or e-signature) is an electronic version added to a
-        document online — drawn with a mouse, finger, or stylus, or uploaded as
-        an image. PDFLinx lets you create a free digital signature that looks
-        identical to your handwritten signature and can be added to any PDF
-        instantly. After signing, you can also protect it using our{" "}
-        <a
-          href="/protect-pdf"
-          className="text-blue-600 hover:underline font-medium"
-        >
-          Protect PDF tool
-        </a>{" "}
-        or reduce file size with{" "}
-        <a
-          href="/compress-pdf"
-          className="text-blue-600 hover:underline font-medium"
-        >
-          Compress PDF
-        </a>
-        .
-      </>
-    ),
-  },
-];
+const SIGN_PDF_FAQS = TOOL_FAQS["sign-pdf"];
 
 async function embedSignature(doc, file) {
   const buf = await file.arrayBuffer();
@@ -1386,7 +1289,7 @@ export default function SignPdf({ seo }) {
                   Secure & Private
                 </h4>
                 <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                  Files are encrypted and auto-deleted after signing.
+                  Signing happens in your browser.
                 </p>
               </div>
             </div>
@@ -1629,7 +1532,7 @@ export default function SignPdf({ seo }) {
                     Secure & Private
                   </h4>
                   <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                    Files are encrypted and auto-deleted after signing.
+                    Signing happens in your browser.
                   </p>
                 </div>
               </div>
@@ -1802,7 +1705,7 @@ export default function SignPdf({ seo }) {
             noticeItems: [
               "Draw or upload your signature instantly",
               "Drag & position with live PDF preview",
-              "Files deleted after signing — 100% private",
+              "Signed in your browser, not uploaded",
             ],
 
             rating: "4.8/5",
@@ -1858,8 +1761,8 @@ export default function SignPdf({ seo }) {
                 desc: "Your signed PDF is completely clean — no watermarks, no branding, just your signature on the document. 100% professional output.",
               },
               {
-                title: "Secure & Private — Files Auto-Deleted",
-                desc: "Your PDF and signature are transferred over 256-bit SSL encryption and permanently deleted from our servers immediately after signing. We never store or share your documents.",
+                title: "Private — Nothing Is Uploaded",
+                desc: "Your PDF and signature are processed in your browser and do not leave your device.",
               },
             ],
 
@@ -2038,17 +1941,10 @@ export default function SignPdf({ seo }) {
                 ),
               },
               {
-                title: "Privacy and File Security — 256-bit SSL Encryption",
+                title: "Privacy — Signing Happens in Your Browser",
                 text: (
                   <>
-                    Your uploaded PDF files and signature data are transferred
-                    over 256-bit SSL encryption and processed on secure servers.
-                    Files are permanently deleted right after signing, and we do
-                    not store, share, or access your documents or signature at
-                    any point. PDFLinx is built with privacy-first principles
-                    and is GDPR-aware. No account or email is required to use
-                    the free digital signature tool, so your documents stay
-                    private from upload to download. If you need to reduce your
+                    Your PDF and signature are processed inside your browser. They are not uploaded to a server and do not leave your device. No account or email is required to use the free signature tool. If you need to reduce your
                     signed file size for emailing, use our{" "}
                     <a
                       href="/compress-pdf"

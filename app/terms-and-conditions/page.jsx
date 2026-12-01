@@ -65,9 +65,7 @@ export default function TermsAndConditions() {
 
         <h2 className="text-xl font-semibold mt-6 mb-2">Uploaded Files and Data</h2>
         <p className="mb-4">
-          All files uploaded for conversion are processed securely and are not
-          stored permanently. PDF Linx does not review, share, or claim ownership
-          of your uploaded files. You are responsible for ensuring that the files
+          Most tools process your files inside your browser, and those files are not uploaded to us. AI Summarize and Chat with PDF send the text of your document to our server and a third-party AI service, and PPT to PDF uploads your file to our conversion server. PDF Linx does not claim ownership of your files. You are responsible for ensuring that the files
           you upload comply with applicable copyright laws.
         </p>
 

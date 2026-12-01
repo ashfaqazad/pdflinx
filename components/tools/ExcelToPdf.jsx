@@ -1,4 +1,5 @@
 "use client";
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import Script from "next/script";
 import { useState } from "react";
 import RelatedToolsSection from "@/components/RelatedTools";
@@ -56,7 +57,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch conversion",
   "✓ Works on all devices",
@@ -67,7 +68,7 @@ const OPTIONS_SLOT = (
     <p className="font-semibold text-slate-800">📊 About this conversion</p>
     <ul className="space-y-1.5 text-xs text-slate-600">
       <li>✓ XLS & XLSX both supported</li>
-      <li>✓ Tables, charts & sheets preserved</li>
+      <li>✓ Every sheet with data included</li>
       <li>✓ Single file → PDF directly</li>
       <li>✓ Multiple files → ZIP download</li>
       <li>✓ Clean PDF output</li>
@@ -237,8 +238,8 @@ export default function ExcelToPdf({ seo }) {
               </>
             ),
             heroDescription:
-              "Convert Excel to PDF online free — XLS and XLSX spreadsheets converted with all data, charts, and cell formatting intact. No Excel installation needed. Works directly in your browser on any device.",
-            pills: ["XLS & XLSX supported", "Charts & formatting kept", "No software needed", "No watermark"],
+              "Convert Excel to PDF free: XLS and XLSX cell data becomes clean PDF tables in your browser. No Excel installation needed. Charts, images and cell styling are not included.",
+            pills: ["XLS & XLSX supported", "Clean tables", "No software needed", "No watermark"],
 
 
             uploadTitle: "Drop your Excel file here",
@@ -250,7 +251,7 @@ export default function ExcelToPdf({ seo }) {
             noticeItems: [
               "Supports .xls and .xlsx formats",
               "All sheets included in output",
-              "Charts, tables & formatting preserved",
+              "Cell data shown as tables",
             ],
 
             rating: "4.9/5",
@@ -275,7 +276,7 @@ export default function ExcelToPdf({ seo }) {
               {
                 n: "2",
                 title: "Choose Options & Convert",
-                desc: "Select whether to include all sheets or a specific sheet. Click Convert — all data, charts, tables, and formatting are preserved automatically in the PDF output.",
+                desc: "Click Convert. Every sheet with data is turned into a table in the PDF. Charts, images and cell styling are not included.",
                 color: "bg-purple-600",
               },
               {
@@ -291,14 +292,14 @@ export default function ExcelToPdf({ seo }) {
             seoBadge: "Excel to PDF Guide",
             seoTitle: "Complete Guide to Converting Excel to PDF Online",
             seoDescription:
-              "Everything you need to know about converting Excel spreadsheets to PDF — free, online, with all formatting preserved. No watermark, no signup, no limits.",
+              "Everything you need to know about converting Excel spreadsheets to PDF, free and without a watermark or signup.",
 
             seoSections: [
   {
     title: "Free Excel to PDF Converter — Convert XLS & XLSX to PDF Online",
     text: (
       <>
-        Need to convert an Excel file to PDF? PDFLinx lets you convert Excel to PDF online for free — instantly, with no software installation required. Whether it is a simple spreadsheet, a financial model with charts, or a multi-sheet workbook, PDFLinx converts it to a clean, properly formatted PDF in seconds. If you ever need to extract data back into spreadsheets, try our <a href="/pdf-to-excel" className="text-blue-600 hover:underline font-medium">PDF to Excel converter</a>. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
+        Need to convert an Excel file to PDF? PDFLinx lets you convert Excel to PDF online for free — instantly, with no software installation required. Whether it is a simple spreadsheet, a financial table, or a multi-sheet workbook, PDFLinx converts it to a clean, readable PDF. If you ever need to extract data back into spreadsheets, try our <a href="/pdf-to-excel" className="text-blue-600 hover:underline font-medium">PDF to Excel converter</a>. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
       </>
     ),
   },
@@ -314,7 +315,7 @@ export default function ExcelToPdf({ seo }) {
     title: "How to Convert Excel to PDF Without Losing Formatting",
     text: (
       <>
-        One of the most common concerns when converting Excel to PDF is whether cell borders, column widths, chart styles, merged cells, and colors are preserved. PDFLinx uses high-fidelity rendering to ensure the output PDF looks exactly like your spreadsheet. Tables stay aligned, charts render correctly, and multi-sheet workbooks are handled page by page. For best results, make sure your Excel print area is properly set before uploading — but even without it, PDFLinx handles the layout intelligently.
+        The converter writes the values in your cells into bordered tables, one section per sheet. Column widths, merged cells, colours and charts are not reproduced, so check the PDF before sharing it. Wide sheets are laid out in landscape.
       </>
     ),
   },
@@ -358,7 +359,7 @@ export default function ExcelToPdf({ seo }) {
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers over encrypted HTTPS connections and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. If your converted PDF contains sensitive financial data, you can lock it with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a> or explore all options on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools directory</a>.
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. If your converted PDF contains sensitive financial data, you can lock it with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a> or explore all options on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools directory</a>.
       </>
     ),
   },
@@ -366,7 +367,7 @@ export default function ExcelToPdf({ seo }) {
     title: "Excel to PDF vs Print to PDF — Why a Proper Converter Gives Better Results",
     text: (
       <>
-        Using a browser's "Print to PDF" or basic "Save As PDF" functions often cuts off columns, breaks page margins, and distorts chart rendering. A dedicated Excel to PDF converter like PDFLinx handles column widths, page breaks, and multi-sheet layouts correctly, giving you a PDF that looks exactly like your spreadsheet without any clipping or misalignment.
+        If you need the PDF to look exactly like your spreadsheet, including charts and styling, use the Save as PDF option in your spreadsheet program. This converter is for getting the data into a clean, readable PDF quickly.
       </>
     ),
   },
@@ -379,60 +380,7 @@ export default function ExcelToPdf({ seo }) {
     ),
   },
 ],
-            faqs: [
-              {
-                q: "Is PDFLinx Excel to PDF converter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of conversions. Convert as many Excel files as you need at zero cost.",
-              },
-              {
-                q: "Which Excel formats are supported?",
-                a: "PDFLinx supports both .xls (older Excel format) and .xlsx (modern Excel format). Both are fully supported with formatting preserved.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your Excel file and convert instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Will charts and graphs be preserved in the PDF?",
-                a: "Yes. Charts, bar graphs, pie charts, and other visualizations are rendered accurately in the PDF output — exactly as they appear in your Excel file.",
-              },
-              {
-                q: "Will all sheets in my workbook be converted?",
-                a: "Yes. All sheets in your Excel workbook are included in the PDF by default, each on its own page or set of pages depending on the sheet size.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the converted PDF?",
-                a: "No watermarks, ever. Your converted PDF is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: "Up to 20 MB per file. For larger workbooks, try splitting the sheets into separate files before uploading.",
-              },
-              {
-                q: "Why are some columns cut off in the PDF?",
-                a: "This can happen if your Excel sheet is wider than a standard page. Make sure your print area and column widths are set correctly in Excel before uploading, or use landscape orientation in the conversion options.",
-              },
-              {
-                q: "Can I convert a password-protected Excel file?",
-                a: "You need to remove the password from your Excel file before uploading. Open it in Excel, remove the password, save, and then upload to PDFLinx.",
-              },
-              {
-                q: "How long does Excel to PDF conversion take?",
-                a: "Most conversions complete within 10 to 20 seconds depending on file size and complexity.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free Excel to PDF?",
-                a: "Yes — PDFLinx offers unlimited free conversions with no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict batch conversions behind paid plans.",
-              },
-            ],
+            faqs: TOOL_FAQS["excel-pdf"],
 
             ctaTitle: (
               <>

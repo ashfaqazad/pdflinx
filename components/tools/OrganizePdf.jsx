@@ -715,7 +715,7 @@ export default function OrganizePdf({ seo }) {
         <div className="rounded-xl border border-green-200 bg-green-50 p-3">
           <p className="text-[11px] font-semibold text-green-700">✓ Your PDF is private</p>
           <p className="text-[10px] text-green-600 mt-0.5 leading-relaxed">
-            Files are auto-deleted after processing.
+            Files stay on your device.
           </p>
         </div>
       </div>
@@ -1004,7 +1004,7 @@ export default function OrganizePdf({ seo }) {
               },
               {
                 title: "Private & Secure",
-                desc: "Files are securely deleted after processing.",
+                desc: "Files are processed in your browser.",
                 icon: ShieldCheck,
                 iconColor: "text-green-600",
                 bgColor: "bg-green-100",
@@ -1092,7 +1092,7 @@ export default function OrganizePdf({ seo }) {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. This is especially important when organizing contracts, financial records, and personal documents that contain sensitive information. All file transfers use encrypted HTTPS connections for complete security. Want extra protection for the finished file? Lock it with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
+                    Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. This is especially important when organizing contracts, financial records, and personal documents that contain sensitive information. Want extra protection for the finished file? Lock it with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a>.
                   </>
                 ),
               },
@@ -1158,7 +1158,7 @@ export default function OrganizePdf({ seo }) {
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

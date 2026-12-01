@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState } from "react";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
@@ -189,48 +190,7 @@ function TextPreviewCard({ text }) {
   );
 }
 
-const TEXT_PDF_FAQS = [
-  {
-    q: "Is the Text to PDF converter free?",
-    a: "Yes, completely free. No hidden charges, no subscription, no limits on the number of PDFs you generate.",
-  },
-  {
-    q: "Is my text uploaded to a server?",
-    a: "No. The PDF is generated entirely in your browser using jsPDF. Your text never leaves your device — complete privacy by design.",
-  },
-  {
-    q: "Does it support long text with multiple pages?",
-    a: "Yes. Long text automatically flows across multiple PDF pages with consistent margins, line spacing, and clean formatting throughout.",
-  },
-  {
-    q: "Can I format the text before converting — bold, headings, etc.?",
-    a: "Currently the tool supports plain text with clean automatic formatting — Helvetica font, 12pt, 20mm margins. Rich text formatting like bold and headings is not supported in this version.",
-  },
-  {
-    q: "Will my PDF look professional?",
-    a: "Yes. The tool applies clean margins, proper line spacing, and consistent font automatically — the output is polished and print-ready without any manual adjustment.",
-  },
-  {
-    q: "Can I use this on my phone — iPhone and Android?",
-    a: "Yes. PDFLinx Text to PDF works on all Android and iOS devices, tablets, and desktop browsers — no app download or installation needed.",
-  },
-  {
-    q: "What types of text can I convert to PDF?",
-    a: "Any plain text — notes, letters, resumes, essays, assignments, articles, meeting minutes, code snippets, and more. Paste anything and get a clean PDF.",
-  },
-  {
-    q: "Is there a character or page limit?",
-    a: "No hard limit. The tool handles short snippets and very long documents equally well — new pages are added automatically as needed.",
-  },
-  {
-    q: "What font and page size does the PDF use?",
-    a: "The PDF uses Helvetica 12pt font with 20mm margins on A4 page size — a clean, universally professional layout.",
-  },
-  {
-    q: "Do I need to sign up or create an account?",
-    a: "No account required. Paste your text and generate your PDF instantly — no email, no registration, no friction.",
-  },
-];
+const TEXT_PDF_FAQS = TOOL_FAQS["text-to-pdf"];
 
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -786,9 +746,7 @@ export default function TextToPdf({ seo }) {
                     >
                       Rotate PDF
                     </a>{" "}
-                    if you need a different page orientation. Note that these
-                    tools process files on our secure servers, which
-                    automatically delete them after 1 hour.
+                    if you need a different page orientation. These tools also run in your browser.
                   </>
                 ),
               },

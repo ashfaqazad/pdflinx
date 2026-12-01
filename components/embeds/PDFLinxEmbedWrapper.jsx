@@ -130,7 +130,7 @@ export default function PDFLinxEmbedWrapper({ tool = "compress-pdf", compact = f
           <div className="pdflinx-bottombar">
             <div className="pdflinx-privacy">
               <div className="pdflinx-privacy-dot" />
-              {compact ? "100% browser-based" : "Files never stored · 100% browser-based"}
+              {tool === "word-to-pdf" ? "Processed in your browser" : "Files are uploaded to our server"}
             </div>
             <a href="https://pdflinx.com" target="_blank" rel="noopener noreferrer" className="pdflinx-brand">
               <span className="pdflinx-brand-text">by</span>

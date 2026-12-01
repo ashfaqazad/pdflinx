@@ -453,6 +453,7 @@ export default function AiChat({ seo }) {
 
         uploadLanding={{
           content: {
+            processing: "ai",
             relatedTools: DONE_LINKS,
             eyebrow: "CHAT WITH PDF",
 

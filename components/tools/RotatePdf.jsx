@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import Script from "next/script";
 import { useProgressBar } from "@/hooks/useProgressBar";
 import { useToolFlow } from "@/hooks/useToolFlow";
@@ -81,7 +82,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after processing",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch rotation",
   "✓ Lossless quality",
@@ -246,70 +247,7 @@ function PdfThumbnail({ file }) {
 // }
 
 
-const ROTATE_PDF_FAQS = [
-            
-              {
-                q: "Is PDFLinx PDF rotation tool free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of pages you rotate or how many times you use it.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your PDF and rotate pages instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Can I rotate all pages at once?",
-                a: "Yes. Click Rotate All to apply the same rotation direction to every page in the PDF in one step — ideal when the entire document is in the wrong orientation.",
-              },
-              {
-                q: "Can I rotate individual pages independently?",
-                a: "Yes. Select specific page thumbnails and rotate only those pages — you can apply different rotations to different pages in the same session.",
-              },
-              {
-                q: "What rotation directions are supported?",
-                a: "PDFLinx supports 90° clockwise, 90° counterclockwise, and 180° (upside down flip) rotation for any page.",
-              },
-              {
-                q: "Is the rotation permanent in the downloaded PDF?",
-                a: "Yes. Rotation is written permanently into the PDF file — every page displays correctly in any PDF viewer on any device. It does not reset when you reopen the file.",
-              },
-              {
-                q: "Will content quality be affected by rotation?",
-                a: "No. Rotation only changes the orientation of the page — all content, text, images, formatting, and quality remain exactly as in the original.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the rotated PDF?",
-                a: "No watermarks, ever. Your rotated PDF is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — the rotation tool works on touchscreens too. No app download needed.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: "Up to 50 MB per file. For very large PDFs, try splitting first using our free PDF Split tool, rotate each part, then merge them back.",
-              },
-              {
-                q: "Can I rotate a password-protected PDF?",
-                a: "You need to unlock the PDF first. Use our free PDF Unlock tool to remove the password, then rotate the pages.",
-              },
-              {
-                q: "What is the difference between Rotate PDF and Organize PDF?",
-                a: "Rotate PDF is a focused tool for fixing page orientation only — fast and simple. Organize PDF is a broader tool that lets you rotate, reorder, and delete pages all in one session. Use Rotate PDF when orientation is all you need to fix.",
-              },
-              {
-                q: "How long does rotating a PDF take?",
-                a: "Most operations complete within 5 to 10 seconds depending on file size and number of pages.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for rotating PDFs?",
-                a: "Yes — PDFLinx offers unlimited free rotation with permanent fixes, no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict page editing tools behind paid plans.",
-              },
-
-]
+const ROTATE_PDF_FAQS = TOOL_FAQS["rotate-pdf"];
 
 async function rotatePdfFile(file, angle) {
   const { PDFDocument, degrees } = await import("pdf-lib");
@@ -1012,9 +950,7 @@ export default function RotatePdf({ seo }) {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your files are processed on secure servers and automatically
-                    deleted after 1 hour. We do not store, share, or access your
-                    documents at any point. If you are handling confidential
+                    Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. If you are handling confidential
                     documents, consider adding password protection using our{" "}
                     <a
                       href="/protect-pdf"
@@ -1022,8 +958,7 @@ export default function RotatePdf({ seo }) {
                     >
                       Protect PDF tool
                     </a>
-                    . All file transfers use encrypted HTTPS connections for
-                    complete security.
+                    .
                   </>
                 ),
               },

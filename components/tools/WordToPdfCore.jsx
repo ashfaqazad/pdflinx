@@ -56,7 +56,7 @@ export default function WordToPdfCore({ compact = false }) {
           Word to PDF Converter (Free)
         </h2>
         <p style={{ fontSize: "11px", color: "#94a3b8", margin: 0 }}>
-          No signup · No watermark · Files deleted after 1 hour
+          No signup · No watermark · Processed in your browser
         </p>
       </div>
 

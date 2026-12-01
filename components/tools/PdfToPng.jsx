@@ -54,7 +54,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Batch conversion",
   "✓ Works on all devices",
@@ -452,7 +452,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. If you want to secure sensitive documents before sharing or converting, check out our{" "}
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. If you want to secure sensitive documents before sharing or converting, check out our{" "}
         <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">
           Protect PDF
         </a>{" "}
@@ -513,7 +513,7 @@ seoSections: [
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

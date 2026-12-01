@@ -846,7 +846,7 @@ export default function RedactPdf({ seo }) {
               },
               {
                 title: "Privacy and File Security During Redaction",
-                text: "Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. This is especially important when redacting confidential legal, medical, or financial documents. All file transfers use encrypted HTTPS connections. After redaction, the removed content cannot be recovered — not by PDFLinx, not by anyone who receives the file.",
+                text: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. This is especially important when redacting confidential legal, medical, or financial documents. After redaction, the removed content cannot be recovered — not by PDFLinx, not by anyone who receives the file.",
               },
               {
                 title: "Can Redacted Content Be Recovered?",
@@ -897,7 +897,7 @@ export default function RedactPdf({ seo }) {
               },
               {
                 q: "Is my file secure and private during redaction?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents — especially critical for sensitive legal, medical, and financial files.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

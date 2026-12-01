@@ -300,7 +300,7 @@ export default function PdfToPowerPoint() {
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="mt-0.5 h-4 w-4 text-green-500 shrink-0" />
               <p className="text-xs leading-5 text-green-700">
-                Files are encrypted and auto-deleted after processing.
+                Files are processed in your browser.
               </p>
             </div>
           </div>
@@ -593,7 +593,7 @@ export default function PdfToPowerPoint() {
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security. If you need to protect a PDF before sharing it, you can use our{" "}
+        Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. PDFLinx is built with privacy-first principles — your data stays yours. If you need to protect a PDF before sharing it, you can use our{" "}
         <a
           href="/protect-pdf"
           className="text-blue-600 hover:underline font-medium"
@@ -670,7 +670,7 @@ export default function PdfToPowerPoint() {
               },
               {
                 q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
+                a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device.",
               },
               {
                 q: "Can I use PDFLinx on mobile — iPhone and Android?",

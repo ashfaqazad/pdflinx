@@ -8,7 +8,7 @@ export const metadata = {
   // Optional extras for better SEO / social sharing (Open Graph)
   openGraph: {
     title: "About PDF Linx",
-    description: "Privacy-focused free PDF tools. No sign-ups, no servers touching your files.",
+    description: "Privacy-focused free PDF tools. No sign-ups, and most tools run in your browser.",
     url: "https://pdflinx.com/about",
     siteName: "PDF Linx",
     images: [

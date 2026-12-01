@@ -61,7 +61,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after processing",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ 100+ languages",
   "✓ Batch processing",
@@ -80,7 +80,7 @@ const OCR_FAQS = [
   { q: "Can I choose the language of my document for better OCR accuracy?", a: "Yes. Select the language of your document before applying OCR — language-specific character sets and patterns significantly improve recognition accuracy for non-English documents." },
   { q: "Does OCR work on handwritten documents?", a: "OCR is designed for printed text. Handwritten content may be partially recognized but with significantly lower accuracy than printed documents. For clean image output of handwritten pages, use PDF to JPG or PDF to PNG instead." },
   { q: "Does PDFLinx add any watermark to the OCR PDF?", a: "No watermarks, ever. Your OCR-processed PDF is 100% clean — only the searchable text layer is added, nothing else." },
-  { q: "Is my file secure and private?", a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents." },
+  { q: "Is my file secure and private?", a: "Yes. Your files are processed inside your browser. They are not uploaded to a server and do not leave your device." },
   { q: "Can I use PDFLinx on mobile — iPhone and Android?", a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed." },
   { q: "What is the maximum file size limit?", a: "Up to 20 MB per file. For larger scanned PDFs, try splitting the file first using our free PDF Split tool, apply OCR to each part, then merge them back." },
   { q: "What is the difference between OCR PDF and PDF to Word?", a: "OCR PDF keeps the document as a PDF but adds a searchable text layer — layout and appearance unchanged. PDF to Word converts the scanned content into an editable Word document. Use OCR PDF to keep the PDF format, use PDF to Word to edit and reformat the content." },
@@ -380,7 +380,7 @@ export default function OCRPdf({ seo }) {
               },
               {
                 title: "Privacy and File Security",
-                text: "Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. This is especially important when processing scanned legal, medical, and financial documents containing sensitive information. All file transfers use encrypted HTTPS connections for complete security.",
+                text: "Your files are processed inside your browser. They are not uploaded to a server and do not leave your device. This is especially important when processing scanned legal, medical, and financial documents containing sensitive information.",
               },
               {
                 title: "OCR PDF vs PDF to Word — Which Should You Use?",

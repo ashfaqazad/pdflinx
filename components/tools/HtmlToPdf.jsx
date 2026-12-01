@@ -52,7 +52,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account required",
   "✓ No watermark added",
-  "✓ Auto-deleted after conversion",
+  "✓ Processed in your browser",
   "✓ 100% free online conversion",
   "✓ CSS & custom fonts preserved",
   "✓ 3 input modes supported",
@@ -460,7 +460,7 @@ export default function HtmlToPdf({ seo }) {
                 </button>
 
                 <p className="text-xs text-center text-slate-400">
-                  ⏱️ URL conversion may take up to 30 seconds · 🔒 Auto-deleted after conversion
+                  ⏱️ URL conversion may take up to 30 seconds · 🔒 Processed in your browser
                 </p>
               </div>
             ),
@@ -513,7 +513,7 @@ export default function HtmlToPdf({ seo }) {
             title: "Privacy and File Security",
             text: (
               <>
-                HTML code, file uploads, and URLs submitted for conversion are processed securely over encrypted HTTPS connections and permanently deleted from our servers after conversion — never stored long-term, never shared with any third party. If you are handling sensitive documents, you can also use our{" "}
+                HTML code and files you add are converted inside your browser and are not uploaded to us. In URL mode your browser fetches the page directly from that website. If you are handling sensitive documents, you can also use our{" "}
                 <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">
                   Protect PDF
                 </a>{" "}
@@ -559,7 +559,7 @@ export default function HtmlToPdf({ seo }) {
               },
               {
                 q: "Are my HTML code and URLs secure and private?",
-                a: "Yes. HTML code and URLs are processed securely over HTTPS and permanently deleted after conversion — never stored long-term, never shared with any third party.",
+                a: "Yes. HTML code and files are converted inside your browser and are not uploaded to us. In URL mode your browser fetches the page directly from that website.",
               },
               {
                 q: "Can I upload an .html file directly?",

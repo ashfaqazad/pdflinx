@@ -65,8 +65,7 @@ export function PdfIntroSection() {
         </p>
 
         <p>
-          PDFLinx brings together every PDF tool you actually need, processed
-          entirely in your browser. Bringing files together from different
+          PDFLinx brings together the PDF tools you need, with most of them processed inside your browser. Bringing files together from different
           places?{" "}
           <Link href="/merge-pdf" className={linkClass}>
             Merge multiple PDFs
@@ -134,194 +133,12 @@ export function PdfIntroSection() {
 }
 
 const faqs = [
-  {
-    q: "How do I convert a PDF to editable Excel data?",
-    answerText:
-      "Use PDF to Excel. PDFLinx extracts tables from your PDF into a proper spreadsheet, keeping rows and columns intact for invoices, reports, and statements.",
-    a: (
-      <>
-        Use{" "}
-        <Link href="/pdf-to-excel" className={linkClass}>
-          PDF to Excel
-        </Link>
-        . PDFLinx extracts tables from your PDF into a proper spreadsheet,
-        keeping rows and columns intact for invoices, reports, and statements.
-      </>
-    ),
-  },
-  {
-    q: "Can I pull an image out of a PDF file?",
-    answerText:
-      "Yes, PDF to PNG converts each page into a high-quality image, useful for previews, thumbnails, or lifting a single graphic out of a document.",
-    a: (
-      <>
-        Yes —{" "}
-        <Link href="/pdf-to-png" className={linkClass}>
-          PDF to PNG
-        </Link>{" "}
-        converts each page into a high-quality image, useful for previews,
-        thumbnails, or lifting a single graphic out of a document.
-      </>
-    ),
-  },
-  {
-    q: "I have a scanned document that isn't searchable. What do I do?",
-    answerText:
-      "Run it through OCR PDF. It uses Optical Character Recognition to turn scanned pages into selectable, searchable text.",
-    a: (
-      <>
-        Run it through{" "}
-        <Link href="/ocr-pdf" className={linkClass}>
-          OCR PDF
-        </Link>
-        . It uses Optical Character Recognition to turn scanned pages into
-        selectable, searchable text.
-      </>
-    ),
-  },
-  {
-    q: "How do I get just the text out of a PDF?",
-    answerText:
-      "PDF to Text extracts plain text instantly — handy for copying content into notes or research without formatting clutter.",
-    a: (
-      <>
-        <Link href="/pdf-to-text" className={linkClass}>
-          PDF to Text
-        </Link>{" "}
-        extracts plain text instantly — handy for copying content into notes
-        or research without formatting clutter.
-      </>
-    ),
-  },
-  {
-    q: "My PDF pages are sideways or upside down — can I fix that?",
-    answerText:
-      "Rotate PDF fixes sideways or upside-down pages, individually or all at once.",
-    a: (
-      <>
-        <Link href="/rotate-pdf" className={linkClass}>
-          Rotate PDF
-        </Link>{" "}
-        fixes sideways or upside-down pages, individually or all at once.
-      </>
-    ),
-  },
-  {
-    q: "I forgot the password on my own PDF. How do I get back in?",
-    answerText:
-      "Unlock PDF removes password restrictions so you get full access back to your own file.",
-    a: (
-      <>
-        <Link href="/unlock-pdf" className={linkClass}>
-          Unlock PDF
-        </Link>{" "}
-        removes password restrictions so you get full access back to your own
-        file.
-      </>
-    ),
-  },
-  {
-    q: "I need to permanently remove sensitive info, not just hide it. Is that possible?",
-    answerText:
-      "Redact PDF permanently removes sensitive text and images so the content can't be recovered, unlike simply covering it with a black box.",
-    a: (
-      <>
-        <Link href="/redact-pdf" className={linkClass}>
-          Redact PDF
-        </Link>{" "}
-        permanently removes sensitive text and images so the content can't be
-        recovered, unlike simply covering it with a black box.
-      </>
-    ),
-  },
-  {
-    q: "My PDF won't open and looks corrupted. Can it be fixed?",
-    answerText:
-      "Repair PDF automatically recovers content from broken or corrupted files.",
-    a: (
-      <>
-        <Link href="/repair-pdf" className={linkClass}>
-          Repair PDF
-        </Link>{" "}
-        automatically recovers content from broken or corrupted files.
-      </>
-    ),
-  },
-  {
-    q: "Can I turn plain text into a formatted PDF?",
-    answerText:
-      "Yes, Text to PDF turns plain text into a clean, formatted PDF in seconds.",
-    a: (
-      <>
-        Yes,{" "}
-        <Link href="/text-to-pdf" className={linkClass}>
-          Text to PDF
-        </Link>{" "}
-        turns plain text into a clean, formatted PDF in seconds.
-      </>
-    ),
-  },
-  {
-    q: "I only need a few pages from a large PDF. How do I pull just those out?",
-    answerText:
-      "Extract PDF pulls specific pages or content into a separate file, so you're not stuck sharing the whole document.",
-    a: (
-      <>
-        <Link href="/extract-pdf" className={linkClass}>
-          Extract PDF
-        </Link>{" "}
-        pulls specific pages or content into a separate file, so you're not
-        stuck sharing the whole document.
-      </>
-    ),
-  },
-  {
-    q: "Are all these tools actually free, or is there a catch?",
-    answerText:
-      "Every tool on our free PDF tools page is completely free, with no signup, watermark, or hidden limits.",
-    a: (
-      <>
-        Every tool on our{" "}
-        <Link href="/free-pdf-tools" className={linkClass}>
-          free PDF tools
-        </Link>{" "}
-        page is completely free, with no signup, watermark, or hidden limits.
-      </>
-    ),
-  },
-  {
-    q: "How does PDFLinx compare to other PDF tools?",
-    answerText:
-      "See our side-by-side breakdowns: PDFLinx vs iLovePDF and PDFLinx vs Smallpdf.",
-    a: (
-      <>
-        See our side-by-side breakdowns:{" "}
-        <Link href="/compare/pdflinx-vs-ilovepdf" className={linkClass}>
-          PDFLinx vs iLovePDF
-        </Link>{" "}
-        and{" "}
-        <Link href="/compare/pdflinx-vs-smallpdf" className={linkClass}>
-          PDFLinx vs Smallpdf
-        </Link>
-        .
-      </>
-    ),
-  },
-  {
-    q: "Can I ask questions about a PDF instead of reading the whole thing?",
-    answerText:
-      "Yes, Chat with PDF lets you ask questions and get instant AI-powered answers based on the document's content.",
-    a: (
-      <>
-        Yes —{" "}
-        <Link href="/chat-with-pdf" className={linkClass}>
-          Chat with PDF
-        </Link>{" "}
-        lets you ask questions and get instant AI-powered answers based on
-        the document's content.
-      </>
-    ),
-  },
+  { q: "Can I convert PDF files for free?", answerText: "Yes. Every tool is free to use, with no signup and no watermark.", a: "Yes. Every tool is free to use, with no signup and no watermark." },
+  { q: "What free PDF tools online does PDFLinx offer?", answerText: "Tools to convert PDF to and from Word, Excel and images, plus merge, split, compress, rotate, crop, sign, protect, unlock and more.", a: "Tools to convert PDF to and from Word, Excel and images, plus merge, split, compress, rotate, crop, sign, protect, unlock and more." },
+  { q: "Are my files uploaded to a server?", answerText: "Most tools process files inside your browser, so nothing is uploaded. The exceptions: AI Summarize and Chat with PDF send your document text to a server, and PPT to PDF uploads your file for conversion.", a: "Most tools process files inside your browser, so nothing is uploaded. The exceptions: AI Summarize and Chat with PDF send your document text to a server, and PPT to PDF uploads your file for conversion." },
+  { q: "Can I use the tools on my phone?", answerText: "Yes. They work in mobile browsers on Android and iPhone. Very large files may be slow, because the processing depends on your device.", a: "Yes. They work in mobile browsers on Android and iPhone. Very large files may be slow, because the processing depends on your device." },
+  { q: "I have a scanned document that isn't searchable. What do I do?", answerText: "Use OCR PDF to recognise the text in the scanned pages. Accuracy depends on the quality of the scan.", a: "Use OCR PDF to recognise the text in the scanned pages. Accuracy depends on the quality of the scan." },
+  { q: "How do I remove sensitive information permanently?", answerText: "Use Redact PDF. Cropping or drawing over text is not enough, because the content can remain in the file.", a: "Use Redact PDF. Cropping or drawing over text is not enough, because the content can remain in the file." },
 ];
 
 export function PdfFaqSection() {
@@ -362,6 +179,45 @@ export function PdfFaqSection() {
             </p>
           </div>
         ))}
+        <p className="py-4 text-[16px] leading-relaxed text-neutral-700">
+          More you can do:{" "}
+          <Link href="/ocr-pdf" className={linkClass}>
+            OCR scanned PDFs
+          </Link>{" · "}
+          <Link href="/pdf-to-excel" className={linkClass}>
+            extract tables to Excel
+          </Link>{" · "}
+          <Link href="/pdf-to-text" className={linkClass}>
+            get plain text from a PDF
+          </Link>{" · "}
+          <Link href="/pdf-to-png" className={linkClass}>
+            save pages as PNG
+          </Link>{" · "}
+          <Link href="/text-to-pdf" className={linkClass}>
+            turn text into a PDF
+          </Link>{" · "}
+          <Link href="/extract-pdf" className={linkClass}>
+            extract selected pages
+          </Link>{" · "}
+          <Link href="/rotate-pdf" className={linkClass}>
+            rotate sideways pages
+          </Link>{" · "}
+          <Link href="/unlock-pdf" className={linkClass}>
+            remove a PDF password you know
+          </Link>{" · "}
+          <Link href="/redact-pdf" className={linkClass}>
+            redact private information
+          </Link>{" · "}
+          <Link href="/repair-pdf" className={linkClass}>
+            repair a damaged PDF
+          </Link>{" · "}
+          <Link href="/chat-with-pdf" className={linkClass}>
+            chat with a PDF
+          </Link>{" · "}
+          <Link href="/free-pdf-tools" className={linkClass}>
+            see all free PDF tools
+          </Link>
+        </p>
       </div>
     </section>
   );

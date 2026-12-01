@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState } from "react";
 // import { FileText } from "lucide-react";
 import Script from "next/script";
@@ -49,10 +50,10 @@ const DONE_LINKS = [
 const SIDEBAR_NOTICE = (
   <>
     <p className="text-sm font-semibold text-blue-800">
-      ℹ️ DOC & DOCX Supported
+      ℹ️ DOCX Supported
     </p>
     <ul className="mt-3 list-disc space-y-2 pl-4 text-xs text-slate-600">
-      <li>Both old DOC and modern DOCX formats work</li>
+      <li>Old .doc files must be saved as .docx first</li>
       <li>Single file → PDF directly</li>
       <li>Multiple files → ZIP with all PDFs</li>
     </ul>
@@ -62,7 +63,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Processed in your browser",
   "✓ 100% free",
   "✓ Preserves formatting",
   "✓ Works on all devices",
@@ -74,7 +75,7 @@ const OPTIONS_SLOT = (
   <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
     <p className="font-semibold text-slate-800">📄 About this conversion</p>
     <ul className="space-y-1.5 text-xs text-slate-600">
-      <li>✓ DOC & DOCX both supported</li>
+      <li>✓ DOCX files supported</li>
       <li>✓ Single file → PDF directly</li>
       <li>✓ Multiple files → ZIP with all PDFs</li>
       <li>✓ Fonts, tables & images preserved</li>
@@ -86,173 +87,7 @@ const OPTIONS_SLOT = (
 // ✅ SINGLE SOURCE OF TRUTH FOR FAQs
 // Used by BOTH the FAQ schema (JsonLd below) AND the visible FAQ section.
 
-const wordToPdfFaqs = [
-  {
-    q: "Is PDFLinx Word to PDF converter free?",
-    a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of Word files you can convert to PDF.",
-  },
-  {
-    q: "Do I need to sign up to convert Word to PDF?",
-    a: "No account or signup required. Upload your Word file and convert to PDF instantly — no email, no registration needed.",
-  },
-  {
-    q: "How to save Word as PDF?",
-    a: "There are two easy ways. In Microsoft Word on Windows, open your file, go to File → Save As, choose PDF from the file type list, and click Save (or use File → Export → Create PDF/XPS). On a Mac, use File → Save As and pick PDF as the file format, or File → Print → Save as PDF. If you do not have Word installed, or you are on a phone, upload your DOC or DOCX file to PDFLinx and download the PDF in seconds — free, with no sign up.",
-  },
-  {
-    q: "Can I convert both DOC and DOCX files to PDF?",
-    a: "Yes, both old .DOC and modern .DOCX Word formats are fully supported. Both convert into clean, professional PDF files.",
-  },
-  {
-    q: "Will formatting be preserved when converting Word to PDF?",
-    a: "Yes. PDFLinx preserves fonts, images, tables, headings, spacing, and overall page layout. DOCX files give the best formatting accuracy. For complex multi-column layouts, minor adjustments may be needed in your original Word file before re-converting.",
-  },
-  {
-    q: "Does PDFLinx add any watermark to the converted PDF?",
-    a: "No watermarks, ever. The final PDF is 100% clean, professional, and original — no PDFLinx branding added.",
-  },
-  {
-    q: "Can I convert multiple Word files to PDF at once?",
-    a: (
-      <>
-        Yes. Upload multiple DOC or DOCX files together for batch conversion. All converted PDFs are automatically packaged into a single ZIP file for easy download. Want everything in one PDF instead? Convert first, then{" "}
-        <a href="/merge-pdf" className="text-blue-600 hover:underline font-medium">
-          merge the PDFs
-        </a>
-        .
-      </>
-    ),
-  },
-  {
-    q: "Can I use the Word to PDF converter on mobile — iPhone and Android?",
-    a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation required.",
-  },
-  {
-    q: "Do I need Microsoft Word installed to convert Word to PDF?",
-    a: "No. The entire conversion process happens online in your browser. Microsoft Word, LibreOffice, or any other software is not required.",
-  },
-  {
-    q: "What is the maximum file size for Word to PDF conversion?",
-    a: (
-      <>
-        Up to 10 MB per single file and up to 50 MB combined for batch uploads. For larger files, try splitting the content across multiple Word files, or{" "}
-        <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">
-          compress the PDF
-        </a>{" "}
-        after converting.
-      </>
-    ),
-  },
-  {
-    q: "What happens if I upload only one Word file?",
-    a: "It converts and downloads directly as a single PDF file — no ZIP packaging needed.",
-  },
-  {
-    q: "Is PDFLinx better than iLovePDF or Smallpdf for free Word to PDF conversion?",
-    a: "Yes. PDFLinx offers unlimited free conversions with no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict batch conversion and advanced features behind paid plans.",
-  },
-  {
-    q: "How can I reduce the size of the converted PDF?",
-    a: (
-      <>
-        After converting, use our free{" "}
-        <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">
-          Compress PDF tool
-        </a>{" "}
-        to reduce file size while maintaining good quality — no extra software needed.
-      </>
-    ),
-  },
-  {
-    q: "Why should I use PDF format instead of sending a Word file?",
-    a: (
-      <>
-        PDF format ensures your document looks exactly the same on every device, OS, and screen size. Unlike Word files, PDFs cannot be accidentally edited and are universally accepted by employers, universities, government offices, and clients. You can also{" "}
-        <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">
-          protect your PDF with a password
-        </a>{" "}
-        or{" "}
-        <a href="/sign-pdf" className="text-blue-600 hover:underline font-medium">
-          sign it digitally
-        </a>{" "}
-        before sharing.
-      </>
-    ),
-  },
-  {
-    q: "What is the difference between DOC and DOCX for PDF conversion?",
-    a: (
-      <>
-        DOCX is the modern Word format (.docx) used in Word 2007 and later — it gives the best formatting accuracy when converting to PDF. DOC is the older Word format (.doc) used in Word 2003 and earlier — it is also fully supported and converts cleanly on PDFLinx. Need to go the other way? Use{" "}
-        <a href="/pdf-to-word" className="text-blue-600 hover:underline font-medium">
-          PDF to Word
-        </a>
-        .
-      </>
-    ),
-  },
-
-  // ---- NEW: keyword-driven FAQs (Semrush research, Oct 2026) ----
-  
-  {
-    q: "How do I convert Word to PDF on iPhone?",
-    a: "Open Safari or Chrome on your iPhone and go to PDFLinx Word to PDF. Tap the upload area, choose your DOC or DOCX file from Files, iCloud Drive, or another storage app, then tap Convert to PDF. When it is ready, download the PDF — it is saved in your Files app, and you can share it by WhatsApp, email, or AirDrop. No app and no sign up needed.",
-  },
-  {
-    q: "How do I convert Word to PDF on Mac or MacBook?",
-    a: "On a Mac or MacBook (Air or Pro) you can use Word's File → Save As → PDF option, or open PDFLinx in Safari or Chrome, upload your DOC or DOCX file, and click Convert to PDF. The online method works even if Microsoft Word is not installed on your Mac, and the PDF keeps your fonts, tables, and layout.",
-  },
-  {
-    q: "How do I combine multiple Word files into one PDF?",
-    a: (
-      <>
-        PDFLinx converts each Word file into its own PDF — when you upload several files, they download together in one ZIP. To end up with a single PDF, convert your Word files first, then use{" "}
-        <a href="/merge-pdf" className="text-blue-600 hover:underline font-medium">
-          Merge PDF
-        </a>{" "}
-        to combine all the converted PDFs into one document, in the order you choose.
-      </>
-    ),
-  },
-
-  // ---- Roman Urdu / Hindi FAQs ----
-  {
-    q: "Word file ko PDF mein convert kaise kare?",
-    a: (
-      <>
-        Bohat aasan hai: 1) PDFLinx ke Word to PDF tool par apni .doc ya .docx file upload karein. 2) Convert ka button dabayen. 3) Chand second mein PDF tayyar ho jayegi, usay download kar lein. Na account chahiye, na Microsoft Word install karna parta hai. Agar PDF ko wapas edit karna ho to{" "}
-        <a href="/pdf-to-word" className="text-blue-600 hover:underline font-medium">
-          PDF to Word
-        </a>{" "}
-        use karein.
-      </>
-    ),
-  },
-  {
-    q: "Mobile mein Word file ko PDF mein kaise badlen?",
-    a: "Apne phone (Android ya iPhone) ke browser mein PDFLinx kholein, Word file select karein aur Convert dabayen. Koi app download karne ki zarurat nahi. Convert hone ke baad PDF seedha phone mein download ho jati hai, jise aap WhatsApp ya email se bhej sakte hain.",
-  },
-  {
-    q: "Kya ye free hai, aur account banana parta hai?",
-    a: "Ji haan, bilkul free hai. Na account banana parta hai, na email dena parta hai, aur PDF par koi watermark bhi nahi lagta.",
-  },
-  {
-    q: "Word se bani PDF ki size kam kaise karein?",
-    a: (
-      <>
-        Agar PDF email ya WhatsApp ke liye bari ho jaye to convert karne ke baad{" "}
-        <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">
-          Compress PDF
-        </a>{" "}
-        tool se size kam kar lein. Quality bhi theek rehti hai. Zarurat ho to PDF par{" "}
-        <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">
-          password bhi laga sakte hain
-        </a>
-        .
-      </>
-    ),
-  },
-];
+const wordToPdfFaqs = TOOL_FAQS["word-to-pdf"];
 
 
 export default function WordToPdf({ seo }) {
@@ -371,7 +206,7 @@ export default function WordToPdf({ seo }) {
 
         // uploadLanding={true}
         uploadTitle="Drop your Word file here"
-        uploadSubtitle="or click to browse — DOC/DOCX supported"
+        uploadSubtitle="or click to browse — DOCX supported"
         uploadInfo={
           <>
             <p>⏱️ Multiple files may take up to 1 minute — don&apos;t close this tab</p>
@@ -392,26 +227,25 @@ export default function WordToPdf({ seo }) {
 
             heroTitle: (
               <>
-                Word to PDF Converter —{" "}
+                DOCX to PDF Converter —{" "}
                 <em className="font-bold text-[#e8420a] sm:italic">
-                  Convert DOC & DOCX to PDF Free
-                </em>
+                  Word to PDF Free </em>
               </>
             ),
             // ✅ UPDATED — added "save Word as PDF", "without software", iPhone/Mac
             heroDescription:
-              "Convert Word documents (DOCX and DOC) to PDF online for free — save Word as PDF with fonts, tables, images, and layout perfectly preserved. No signup, no watermark, no software needed. Works on Windows, Mac, Android, and iPhone.",
-            pills: ["No watermark", "DOC & DOCX supported", "Works on any device", "Batch conversion"],
+              "Convert DOCX files to PDF free in your browser. No signup, no watermark, no software needed. Works on Windows, Mac, Android, and iPhone.",
+            pills: ["No watermark", "DOCX supported", "Works on any device", "Batch conversion"],
 
 
             trustPills: ["100% Free", "No Sign Up", "No Watermark"],
 
             uploadTitle: "Drop your Word file here",
-            uploadSubtitle: "or click to browse — DOC & DOCX supported",
+            uploadSubtitle: "or click to browse — DOCX supported",
 
-            noticeTitle: "DOC & DOCX Supported",
+            noticeTitle: "DOCX Supported",
             noticeItems: [
-              "Both DOC and DOCX files supported",
+              "DOCX files supported",
               "Single file → PDF",
               "Multiple files → ZIP",
             ],
@@ -428,7 +262,7 @@ export default function WordToPdf({ seo }) {
               {
                 n: "1",
                 title: "Upload Your Word File(s)",
-                desc: "Upload DOC or DOCX files from your phone, laptop, or desktop. Multiple Word documents can be added at once for batch PDF conversion. Drag and drop supported on all devices.",
+                desc: "Upload DOCX files from your phone, laptop, or desktop. Multiple Word documents can be added at once for batch PDF conversion. Drag and drop supported on all devices.",
                 color: "bg-blue-600",
               },
               {
@@ -450,18 +284,18 @@ export default function WordToPdf({ seo }) {
             seoBadge: "Word to PDF Guide",
             seoTitle: "Complete Guide to Word to PDF Conversion",
             seoDescription:
-              "Everything you need to know about converting DOC and DOCX files to professional PDF documents — free, online, no watermark, no signup required.",
+              "Everything you need to know about converting DOCX files to PDF documents — free, online, no watermark, no signup required.",
 
 
             seoSections: [
 
               {
                 title:
-                  "Free Word to PDF Converter — Convert DOC & DOCX Online, No Sign Up",
+                  "Free Word to PDF Converter — Convert DOCX Online, No Sign Up",
                 text: (
                   <>
                     Need to convert a Word document to PDF? PDFLinx is a free Word to PDF
-                    converter that lets you convert DOC and DOCX files online with no sign up,
+                    converter that lets you convert DOCX files online with no sign up,
                     no watermark, and no software installation. Preserve fonts, tables,
                     images, spacing, and page layout, then download your PDF instantly.
                     Whether you need a Word to PDF converter free for personal, academic, or
@@ -502,7 +336,7 @@ export default function WordToPdf({ seo }) {
                 title: "What is Word to PDF Conversion?",
                 text: (
                   <>
-                    Word to PDF conversion transforms editable Microsoft Word documents (.doc, .docx) into fixed, secure, and universally compatible PDF files. Unlike Word documents, PDFs maintain consistent formatting across all devices, operating systems, and screen sizes. They are ideal for professional sharing, printing, archiving, and submitting official documents. Once converted, you can easily <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">compress the PDF file size</a> if it is too large for email attachments.
+                    Word to PDF conversion transforms editable Microsoft Word documents (.docx) into fixed, secure, and universally compatible PDF files. Unlike Word documents, PDFs maintain consistent formatting across all devices, operating systems, and screen sizes. They are ideal for professional sharing, printing, archiving, and submitting official documents. Once converted, you can easily <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">compress the PDF file size</a> if it is too large for email attachments.
                   </>
                 ),
               },
@@ -513,7 +347,7 @@ export default function WordToPdf({ seo }) {
                   "How to Save Word as PDF (Word Document to PDF on Windows, Mac, iPhone & Android)",
                 text: (
                   <>
-                    There are two simple ways to save a Word document as PDF. <strong>Inside Microsoft Word on Windows:</strong> open your file, choose File → Save As, select PDF from the file type list, and click Save. You can also use File → Export → Create PDF/XPS to export a Word doc to PDF. <strong>On a Mac or MacBook:</strong> use File → Save As and pick PDF as the file format, or File → Print → Save as PDF. <strong>Without Word, or on a phone:</strong> upload your DOC or DOCX file to PDFLinx and download the PDF in seconds — it is the quickest way to save a Word file as PDF on iPhone, Android, or any computer, free and with no sign up. Need a smaller file for email? <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">Compress the PDF</a> after saving.
+                    There are two simple ways to save a Word document as PDF. <strong>Inside Microsoft Word on Windows:</strong> open your file, choose File → Save As, select PDF from the file type list, and click Save. You can also use File → Export → Create PDF/XPS to export a Word doc to PDF. <strong>On a Mac or MacBook:</strong> use File → Save As and pick PDF as the file format, or File → Print → Save as PDF. <strong>Without Word, or on a phone:</strong> upload your DOCX file to PDFLinx and download the PDF in seconds — it is the quickest way to save a Word file as PDF on iPhone, Android, or any computer, free and with no sign up. Need a smaller file for email? <a href="/compress-pdf" className="text-blue-600 hover:underline font-medium">Compress the PDF</a> after saving.
                   </>
                 ),
               },
@@ -537,7 +371,7 @@ export default function WordToPdf({ seo }) {
                 title: "How to Combine Multiple Word Files into One PDF",
                 text: (
                   <>
-                    Want to merge Word files to PDF? PDFLinx converts each Word document into its own PDF — upload several DOC or DOCX files at once and they download together in a single ZIP. To combine Word docs into one PDF, first convert your files here, then open our{" "}
+                    Want to merge Word files to PDF? PDFLinx converts each Word document into its own PDF — upload several DOCX files at once and they download together in a single ZIP. To combine Word docs into one PDF, first convert your files here, then open our{" "}
                     <a href="/merge-pdf" className="text-blue-600 hover:underline font-medium">Merge PDF tool</a>{" "}
                     and join the converted PDFs in the order you want. It takes about a minute, needs no sign up, and works on phone and desktop.
                   </>
@@ -552,7 +386,7 @@ export default function WordToPdf({ seo }) {
                   "How to Convert Word to PDF on Mobile (Android & iPhone) — No App Needed",
                 text: (
                   <>
-                    No software installation needed. PDFLinx Word to PDF converter works perfectly on Windows, Mac, Linux, Android, iPhone, iPad, and tablets — directly in your browser. Whether you are on a phone, laptop, or desktop, you can convert DOC and DOCX files to PDF in seconds without downloading any app. <strong>On iPhone:</strong> open Safari, tap the upload area, pick your Word file from the Files app or iCloud Drive, tap Convert to PDF, and download — the PDF is saved in Files. <strong>On Android:</strong> open Chrome, choose your document from your phone storage or Google Drive, convert, and the PDF lands in your Downloads folder. <strong>On a Mac or MacBook:</strong> the same steps work in Safari or Chrome, even without Microsoft Word installed. Read our full guide on <a href="/blog/word-to-pdf-on-mobile" className="text-blue-600 hover:underline font-medium">how to convert Word to PDF on mobile</a>. It is the easiest way to convert Word to PDF on mobile for free.
+                    No software installation needed. PDFLinx Word to PDF converter works perfectly on Windows, Mac, Linux, Android, iPhone, iPad, and tablets — directly in your browser. Whether you are on a phone, laptop, or desktop, you can convert DOCX files to PDF in seconds without downloading any app. <strong>On iPhone:</strong> open Safari, tap the upload area, pick your Word file from the Files app or iCloud Drive, tap Convert to PDF, and download — the PDF is saved in Files. <strong>On Android:</strong> open Chrome, choose your document from your phone storage or Google Drive, convert, and the PDF lands in your Downloads folder. <strong>On a Mac or MacBook:</strong> the same steps work in Safari or Chrome, even without Microsoft Word installed. Read our full guide on <a href="/blog/word-to-pdf-on-mobile" className="text-blue-600 hover:underline font-medium">how to convert Word to PDF on mobile</a>. It is the easiest way to convert Word to PDF on mobile for free.
                   </>
                 ),
               },
@@ -562,7 +396,7 @@ export default function WordToPdf({ seo }) {
                 title: "Convert Word to PDF Without Software or Microsoft Word",
                 text: (
                   <>
-                    You do not need Microsoft Word, LibreOffice, or any app to convert a Word document to PDF. PDFLinx does the whole job online in your browser, so it works on a shared computer, a school or office laptop where you cannot install software, or a phone with little storage. There is no sign up and no watermark, and your files are deleted automatically after 1 hour.
+                    You do not need Microsoft Word, LibreOffice, or any app to convert a Word document to PDF. PDFLinx does the whole job online in your browser, so it works on a shared computer, a school or office laptop where you cannot install software, or a phone with little storage. There is no sign up and no watermark, and your files are not uploaded to a server.
                   </>
                 ),
               },
@@ -580,7 +414,7 @@ export default function WordToPdf({ seo }) {
                 title: "Privacy and File Security",
                 text: (
                   <>
-                    Your uploaded Word files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your files stay completely private from upload to download. No human ever views your documents. Need extra security? Secure your final PDF with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a> or explore all tools on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools directory</a>.
+                    Your Word files are converted inside your browser. They are not uploaded to a server and do not leave your device. Need extra security? Secure your final PDF with a password using our <a href="/protect-pdf" className="text-blue-600 hover:underline font-medium">Protect PDF tool</a> or explore all tools on our <a href="/free-pdf-tools" className="text-blue-600 hover:underline font-medium">free PDF tools directory</a>.
                   </>
                 ),
               },
@@ -1174,7 +1008,7 @@ export default function WordToPdf({ seo }) {
 //             //   },
 //             //   {
 //             //     title: "Privacy and File Security",
-//             //     text: "Your uploaded Word files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your files stay completely private from upload to download. No human ever views your documents.",
+//             //     text: "Your Word files are converted inside your browser. They are not uploaded to a server and do not leave your device.",
 //             //   },
 //             // ],
 

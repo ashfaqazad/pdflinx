@@ -176,7 +176,7 @@ const Footer = () => {
           </p>
 
           <p className="text-gray-400 text-xs">
-            Free tools • No data stored • No tracking • Processed in your browser
+            Free tools • No signup • Most tools run in your browser
           </p>
 
         </div>

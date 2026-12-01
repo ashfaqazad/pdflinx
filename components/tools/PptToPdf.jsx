@@ -1,5 +1,6 @@
 "use client";
 
+import { TOOL_FAQS } from "@/lib/toolFaqs";
 import { useState } from "react";
 import Script from "next/script";
 import RelatedToolsSection from "@/components/RelatedTools";
@@ -53,7 +54,7 @@ const SIDEBAR_NOTICE = (
 const SIDEBAR_FEATURES = [
   "✓ No account",
   "✓ No watermark",
-  "✓ Auto-deleted after 1 hour",
+  "✓ Converted on our server",
   "✓ 100% free",
   "✓ Batch conversion",
   "✓ Works on all devices",
@@ -64,7 +65,7 @@ const OPTIONS_SLOT = (
     <p className="font-semibold text-slate-800">📊 About this conversion</p>
     <ul className="space-y-1.5 text-xs text-slate-600">
       <li>✓ PPT & PPTX both supported</li>
-      <li>✓ Slides, fonts & images preserved</li>
+      <li>✓ Each slide becomes a PDF page</li>
       <li>✓ Single file → PDF directly</li>
       <li>✓ Multiple files → ZIP download</li>
       <li>✓ Animations become static PDF slides</li>
@@ -231,6 +232,7 @@ export default function PptToPdf({ seo }) {
 
         uploadLanding={{
           content: {
+            processing: "server",
             relatedTools: DONE_LINKS,
             eyebrow: "POWERPOINT TO PDF CONVERTER",
 
@@ -266,8 +268,8 @@ export default function PptToPdf({ seo }) {
               </>
             ),
             heroDescription:
-              "Convert PowerPoint to PDF online free — PPT and PPTX files converted with all slides, fonts, and formatting perfectly preserved. No PowerPoint installation needed. Instant, free, no signup.",
-            pills: ["PPT & PPTX supported", "Slides & layout preserved", "No PowerPoint needed", "No watermark"],
+              "Convert PowerPoint to PDF online free — PPT and PPTX files converted into a PDF on our server. No PowerPoint installation needed. Instant, free, no signup.",
+            pills: ["PPT & PPTX supported", "Slides as PDF pages", "No PowerPoint needed", "No watermark"],
 
 
             uploadTitle: "Drop your PowerPoint file here",
@@ -279,7 +281,7 @@ export default function PptToPdf({ seo }) {
             noticeItems: [
               "Supports .ppt and .pptx formats",
               "All slides included in output",
-              "Images, text & layout preserved",
+              "Check fonts and layout after converting",
             ],
 
             rating: "4.9/5",
@@ -320,7 +322,7 @@ export default function PptToPdf({ seo }) {
             seoBadge: "PowerPoint to PDF Guide",
             seoTitle: "Complete Guide to Converting PowerPoint to PDF Online",
             seoDescription:
-              "Everything you need to know about converting PowerPoint presentations to PDF — free, online, with all slides and formatting preserved. No watermark, no signup, no limits.",
+              "Everything you need to know about converting PowerPoint presentations to PDF — free and online, with no watermark and no signup.",
 
 seoSections: [
   {
@@ -371,7 +373,7 @@ seoSections: [
     title: "How to Convert PowerPoint to PDF Without Losing Formatting",
     text: (
       <>
-        One of the most common concerns when converting PowerPoint to PDF is whether slide backgrounds, custom fonts, image positions, shapes, and text formatting are preserved. PDFLinx uses high-fidelity rendering to ensure the output PDF looks exactly like your presentation. Each slide is rendered as a full-page PDF — backgrounds, shapes, text boxes, and images all in their correct positions. Embedded charts and SmartArt are rendered accurately, and the overall slide layout is maintained without any shifting or clipping.
+        Backgrounds, shapes and images are usually carried into the PDF, but fonts that the converter does not have may be replaced, which can move text. Animations and transitions are not included, so check the PDF before sharing it.
       </>
     ),
   },
@@ -428,7 +430,7 @@ seoSections: [
     title: "Privacy and File Security",
     text: (
       <>
-        Your files are processed on secure servers and automatically deleted after 1 hour. We do not store, share, or access your documents at any point. PDFLinx is built with privacy-first principles — your data stays yours. All file transfers use encrypted HTTPS connections for complete security. If your converted presentation file is too large to email, you can easily use our{" "}
+        This tool uploads your file to our conversion server. Avoid using it for confidential documents. If your converted presentation file is too large to email, you can easily use our{" "}
         <a
           href="/compress-pdf"
           className="text-blue-600 hover:underline font-medium"
@@ -479,64 +481,7 @@ seoSections: [
   },
 ],
 
-            faqs: [
-              {
-                q: "Is PDFLinx PowerPoint to PDF converter free?",
-                a: "Yes, completely free. No hidden charges, no premium plans, and no limits on the number of conversions. Convert as many PowerPoint files as you need at zero cost.",
-              },
-              {
-                q: "Which PowerPoint formats are supported?",
-                a: "PDFLinx supports both .ppt (older PowerPoint format) and .pptx (modern PowerPoint format). Both are fully supported with slides and formatting preserved.",
-              },
-              {
-                q: "Do I need to sign up or create an account?",
-                a: "No account required. Upload your PowerPoint file and convert instantly — no email, no registration, no friction.",
-              },
-              {
-                q: "Will all slides be included in the PDF?",
-                a: "Yes. All slides in your PowerPoint presentation are included in the PDF output, each as a separate page in the correct order.",
-              },
-              {
-                q: "Will images and backgrounds be preserved in the PDF?",
-                a: "Yes. Slide backgrounds, embedded images, shapes, text boxes, and chart graphics are all rendered accurately in the PDF — exactly as they appear in your presentation.",
-              },
-              {
-                q: "What happens to animations and transitions?",
-                a: "PDF is a static format, so animations and transitions are not preserved. Each slide is rendered as a single static page showing all content in its final visible state.",
-              },
-              {
-                q: "Does PDFLinx add any watermark to the converted PDF?",
-                a: "No watermarks, ever. Your converted PDF is 100% clean and ready to use or share.",
-              },
-              {
-                q: "Is my file secure and private?",
-                a: "Yes. Files are processed on secure servers over encrypted HTTPS and automatically deleted after 1 hour. We never store, share, or view your documents.",
-              },
-              {
-                q: "Can I use PDFLinx on mobile — iPhone and Android?",
-                a: "Yes. PDFLinx works perfectly in the browser on iPhone, Android, iPad, Windows, and Mac — no app download or installation needed.",
-              },
-              {
-                q: "What is the maximum file size limit?",
-                a: "Up to 30 MB per file. For larger presentations with many high-resolution images, try compressing the images in PowerPoint before uploading.",
-              },
-              {
-                q: "Can I convert a password-protected PowerPoint file?",
-                a: "You need to remove the password from your PowerPoint file before uploading. Open it in PowerPoint, remove the password protection, save, and then upload to PDFLinx.",
-              },
-              {
-                q: "Will fonts look correct in the PDF if they are not standard fonts?",
-                a: "PDFLinx embeds fonts during conversion for best results. If a custom font is not embedded in the original file, a fallback font may be used — but layout and formatting remain intact.",
-              },
-              {
-                q: "How long does PowerPoint to PDF conversion take?",
-                a: "Most conversions complete within 10 to 25 seconds depending on file size, number of slides, and embedded content.",
-              },
-              {
-                q: "Is PDFLinx better than iLovePDF or Smallpdf for free PowerPoint to PDF?",
-                a: "Yes — PDFLinx offers unlimited free conversions with no daily limits, no watermark, and no account required. iLovePDF and Smallpdf restrict batch conversions behind paid plans.",
-              },
-            ],
+            faqs: TOOL_FAQS["ppt-to-pdf"],
 
             ctaTitle: (
               <>
