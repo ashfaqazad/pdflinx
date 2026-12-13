@@ -257,7 +257,6 @@ const handleConvert = async () => {
         accept="application/pdf,.pdf"
         multiple={true}
         convertLabel="Convert to JPG"
-        uploadTitle="Choose your PDF"
         flow={flow}
         progress={progress}
         onRemoveFile={handleRemoveFile}
@@ -340,7 +339,7 @@ const handleConvert = async () => {
 
 
 
-            uploadTitle: "Choose your PDF",
+            uploadTitle: "Drop your PDF here",
             uploadSubtitle: "or click to browse — PDF files supported",
 
             trustPills: ["100% Free", "No Sign Up", "No Watermark"],

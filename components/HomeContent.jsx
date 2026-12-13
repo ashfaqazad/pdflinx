@@ -48,7 +48,7 @@ const tools = [
     },
     {
         title: "Excel to PDF",
-        desc: "Export spreadsheets to PDF with tables, charts, and formatting fully intact. Supports XLS and XLSX.",
+        desc: "Turn XLS and XLSX cell data into clean PDF tables. Charts and cell styling are not included.",
         link: "/excel-pdf",
         icon: <FileSpreadsheet className="w-5 h-5" />,
         bg: "#f0fdf4", color: "#16a34a",

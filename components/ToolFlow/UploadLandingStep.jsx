@@ -360,7 +360,39 @@ function RevealOnScroll({ children, delay = 0 }) {
 // UploadLandingStep.jsx mein ye pura function dhundo aur replace karo
 // "function HeroUploadBox" se lekar closing "}" tak
 
+// True when a dropped file matches the input's accept list (".pdf", "application/pdf", "image/*").
+function matchesAccept(file, accept) {
+  if (!accept) return true;
+  const name = file.name.toLowerCase();
+  return accept.split(",").map((t) => t.trim().toLowerCase()).some((t) =>
+    t.startsWith(".") ? name.endsWith(t)
+      : t.endsWith("/*") ? file.type.startsWith(t.slice(0, -1))
+        : file.type === t);
+}
+
 function HeroUploadBox({ onFilesSelect, accept, multiple, uploadTitle, uploadSubtitle, uploadInfo, content }) {
+
+  const [dragOver, setDragOver] = useState(false);
+  const [dropError, setDropError] = useState("");
+
+  const dropHandlers = {
+    onDragOver: (e) => {
+      if (!e.dataTransfer.types.includes("Files")) return;
+      e.preventDefault();
+      setDragOver(true);
+    },
+    onDragLeave: (e) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false);
+    },
+    onDrop: (e) => {
+      e.preventDefault();
+      setDragOver(false);
+      const dropped = Array.from(e.dataTransfer.files || []);
+      const valid = dropped.filter((f) => matchesAccept(f, accept));
+      setDropError(dropped.length && !valid.length ? "That file type is not supported here." : "");
+      if (valid.length) onFilesSelect(multiple === false ? valid.slice(0, 1) : valid);
+    },
+  };
 
   // ── Agar customUploadNode hai to seedha render karo ──
   if (content?.customUploadNode) {
@@ -381,7 +413,10 @@ function HeroUploadBox({ onFilesSelect, accept, multiple, uploadTitle, uploadSub
   // ── Default upload box ──
   return (
     // <div className="relative overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-[0_0_0_4px_rgba(232,66,10,0.08)]">
-    <div className="relative overflow-hidden rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center shadow-sm transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-[0_0_0_4px_rgba(232,66,10,0.08)]">
+    <div
+      {...dropHandlers}
+      className={`relative overflow-hidden rounded-2xl border border-dashed bg-white p-8 text-center shadow-sm transition-all duration-200 cursor-pointer hover:-translate-y-0.5 hover:border-rose-400 hover:shadow-[0_0_0_4px_rgba(232,66,10,0.08)] ${dragOver ? "border-rose-500 shadow-[0_0_0_4px_rgba(232,66,10,0.16)]" : "border-stone-300"}`}
+    >
       {/* subtle radial glow top-center */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -459,6 +494,8 @@ function HeroUploadBox({ onFilesSelect, accept, multiple, uploadTitle, uploadSub
           ))}
         </ul>
       </div>
+
+      {dropError && <p role="alert" className="mt-3 text-xs font-medium text-red-600">{dropError}</p>}
 
       <p className="mt-3 text-xs text-stone-400">{PROCESSING_COPY[content?.processing || "local"].note}</p>
     </div>

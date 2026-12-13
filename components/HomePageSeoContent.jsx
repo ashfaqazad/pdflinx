@@ -49,7 +49,7 @@ export function PdfIntroSection() {
           <Link href="/excel-pdf" className={linkClass}>
             Excel to PDF
           </Link>{" "}
-          keeps your tables and charts intact. Need to trim a file down?{" "}
+          turns your cell data into clean tables, without charts or cell styling. Need to trim a file down?{" "}
           <Link href="/split-pdf" className={linkClass}>
             Split PDF
           </Link>{" "}

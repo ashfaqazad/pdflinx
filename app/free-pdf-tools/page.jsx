@@ -72,12 +72,7 @@ export default function FreePdfToolsPage() {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "30+ free online PDF tools including PDF to Word, merge PDF, compress PDF, split PDF, protect PDF, OCR, sign PDF, rotate PDF, repair PDF, crop PDF, redact PDF, and more.",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "2400"
-    }
+    "description": "30+ free online PDF tools including PDF to Word, merge PDF, compress PDF, split PDF, protect PDF, OCR, sign PDF, rotate PDF, repair PDF, crop PDF, redact PDF, and more."
   };
 
   const breadcrumbJsonLd = {
