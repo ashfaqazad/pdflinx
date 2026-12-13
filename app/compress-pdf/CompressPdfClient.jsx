@@ -872,8 +872,12 @@ export default function CompressPdfClient() {
                     >
                       split your PDF
                     </a>{" "}
-                    first. Compressing a PDF solves all of these problems in
-                    seconds.
+                    first. And if the recipient only needs to look at the pages, you
+                    can{" "}
+                    <a href="/pdf-to-jpg" className="text-blue-600 hover:underline font-medium">
+                      turn PDF pages into images
+                    </a>{" "}
+                    instead of sending the document.
                   </>
                 ),
               },

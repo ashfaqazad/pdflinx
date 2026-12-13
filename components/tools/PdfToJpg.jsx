@@ -1,6 +1,7 @@
 "use client";
 
 import { TOOL_FAQS } from "@/lib/toolFaqs";
+import { PDF_TO_JPG_STEPS, PDF_TO_JPG_SPECS } from "@/lib/pdfToJpgContent";
 import { useState } from "react";
 import Script from "next/script";
 import { useProgressBar } from "@/hooks/useProgressBar";
@@ -9,7 +10,7 @@ import ToolPageLayout from "@/components/ToolFlow/ToolPageLayout";
 
 import {
   FileText, Image as ImageIcon, Scan, Minimize2, FileImage,
-  RotateCw, Pencil, GitMerge, Crop
+  RotateCw, Pencil, GitMerge, Crop, Lock, UserPlus, Gift, Layers, MonitorSmartphone
 }
   from "lucide-react";
 
@@ -44,7 +45,7 @@ const SIDEBAR_NOTICE = (
       <li>Single-page PDF → JPG directly</li>
       <li>Multi-page PDF → ZIP with all JPGs</li>
       <li>Multiple PDFs → ZIP download</li>
-      <li>High resolution output</li>
+      <li>144 DPI JPG output</li>
     </ul>
   </>
 );
@@ -63,7 +64,7 @@ const OPTIONS_SLOT = (
     <p className="font-semibold text-slate-800">🖼️ About this conversion</p>
     <ul className="space-y-1.5 text-xs text-slate-600">
       <li>✓ Every PDF page → separate JPG image</li>
-      <li>✓ High resolution output</li>
+      <li>✓ 144 DPI JPG output</li>
       <li>✓ Single-page PDF → JPG directly</li>
       <li>✓ Multi-page PDF → ZIP with all JPGs</li>
       <li>✓ Batch convert multiple PDFs at once</li>
@@ -256,6 +257,7 @@ const handleConvert = async () => {
         accept="application/pdf,.pdf"
         multiple={true}
         convertLabel="Convert to JPG"
+        uploadTitle="Choose your PDF"
         flow={flow}
         progress={progress}
         onRemoveFile={handleRemoveFile}
@@ -272,7 +274,7 @@ const handleConvert = async () => {
 
         processingTitle="Converting PDF Pages to JPG"
         processingDescription="Please wait while we extract your PDF pages as high-quality images."
-        processingStages={["Uploading file", "Rendering pages", "Generating images"]}
+        processingStages={["Reading file", "Rendering pages", "Generating images"]}
 
         doneTitle="Your JPG images are ready"
         doneDescription={
@@ -333,12 +335,12 @@ const handleConvert = async () => {
               </>
             ),
             heroDescription:
-              "Convert PDF to JPG online for free — extract every page as a high-resolution JPG image. Download individually or as a ZIP file. No signup, no watermark, no quality loss.",
-            pills: ["High-res JPG output", "All pages extracted", "ZIP download", "No watermark"],
+              "To convert a PDF to JPG for free, click Choose File, select your PDF, then click Convert to JPG. Each page is saved as a JPG image, and several pages download together as a ZIP. The conversion runs in your browser, so the file is not uploaded and no account is needed.",
+            pills: ["No upload", "No sign up", "ZIP download", "No watermark"],
 
 
 
-            uploadTitle: "Drop your PDF here",
+            uploadTitle: "Choose your PDF",
             uploadSubtitle: "or click to browse — PDF files supported",
 
             trustPills: ["100% Free", "No Sign Up", "No Watermark"],
@@ -346,12 +348,26 @@ const handleConvert = async () => {
             noticeTitle: "PDF to JPG Conversion",
             noticeItems: [
               "Each PDF page → one JPG image",
-              "High resolution output",
+              "144 DPI output",
               "Multiple pages → ZIP download",
             ],
 
-            rating: "4.9/5",
-            ratingText: "Trusted by 50,000+ users monthly",
+            specsTitle: "Free online PDF to JPG converter: quick facts",
+            specs: PDF_TO_JPG_SPECS,
+            stats: [
+              { num: "Free", label: "No account needed" },
+              { num: "0", label: "Files uploaded" },
+              { num: "144", label: "DPI JPG output" },
+              { num: "No", label: "Watermark added" },
+            ],
+            whyItems: [
+              { icon: Lock, title: "No Upload", desc: "Your PDF is rendered to JPG inside your browser and is not sent to a server.", iconColor: "text-violet-500", bgColor: "bg-violet-50" },
+              { icon: UserPlus, title: "No Sign Up", desc: "There is no account, email or login step.", iconColor: "text-orange-500", bgColor: "bg-orange-50" },
+              { icon: Gift, title: "Free, No Watermark", desc: "Nothing is stamped on your images and there is no daily conversion limit.", iconColor: "text-pink-500", bgColor: "bg-pink-50" },
+              { icon: Layers, title: "Batch Conversion", desc: "Select several PDFs together and download one ZIP with a folder for each file.", iconColor: "text-blue-500", bgColor: "bg-blue-50" },
+              { icon: MonitorSmartphone, title: "Works on Any Device", desc: "Use it in a modern browser on desktop, tablet or phone, with nothing to install.", iconColor: "text-teal-500", bgColor: "bg-teal-50" },
+              { icon: Scan, title: "Whole Pages", desc: "Text, pictures and layout are rendered together, one image per page, at 144 DPI.", iconColor: "text-amber-500", bgColor: "bg-amber-50" },
+            ],
 
             pdfTypeSection: {
               enabled: false,
@@ -360,35 +376,16 @@ const handleConvert = async () => {
             howToEyebrow: "How It Works",
             howToTitle: "How to Convert PDF to JPG — 3 Simple Steps",
             howToSubtitle:
-              "No learning curve. Upload, convert, download — done in under 30 seconds.",
+              "No learning curve and no settings. Choose a file, convert, download.",
 
-            howToSteps: [
-              {
-                n: "1",
-                title: "Upload Your PDF File",
-                desc: "Select your PDF from your device. Drag and drop supported on all devices — mobile, tablet, and desktop. Works with single-page and multi-page PDFs.",
-                color: "bg-blue-600",
-              },
-              {
-                n: "2",
-                title: "Choose Quality & Convert",
-                desc: "Select your preferred image quality — standard or high resolution. Click Convert and each page of your PDF is rendered as a sharp, clean JPG image.",
-                color: "bg-purple-600",
-              },
-              {
-                n: "3",
-                title: "Download Your JPG Images",
-                desc: "Single-page PDFs download as one JPG instantly. Multi-page PDFs are packaged into a ZIP file containing one JPG per page — ready to use immediately.",
-                color: "bg-emerald-600",
-              },
-            ],
+            howToSteps: PDF_TO_JPG_STEPS,
 
-            whyTitle: "Why PDFLinx is the Best Free PDF to JPG Converter Online",
+            whyTitle: "Why use PDFLinx to convert PDF to JPG?",
 
             seoBadge: "PDF to JPG Guide",
             seoTitle: "Complete Guide to Converting PDF to JPG Online",
             seoDescription:
-              "Everything you need to know about converting PDF pages to JPG images — free, online, high resolution. No watermark, no signup, no limits.",
+              "How the converter works, what you get back, and when another tool is a better fit.",
 
 seoSections: [
   {
@@ -403,14 +400,14 @@ seoSections: [
         >
           convert PDF to JPG
         </a>{" "}
-        online for free — instantly and without any software installation. Whether it is a single-page document or a 50-page report, PDFLinx renders each page as a clean, high-resolution JPG image in seconds. If you need to turn pictures back into a single document, try our{" "}
+        online for free — instantly and without any software installation. Whether it is a single-page document or a 50-page report, PDFLinx renders each page as a separate 144 DPI JPG image. If you need to turn pictures back into a single document, try our{" "}
         <a
           href="/image-to-pdf"
           className="text-blue-600 hover:underline font-medium"
         >
           Image to PDF converter
         </a>
-        . No signup, no watermark, no hidden limits. Works on Windows, Mac, iPhone, and Android.
+        . No signup and no watermark. Works on Windows, Mac, iPhone, and Android.
       </>
     ),
   },
@@ -442,7 +439,7 @@ seoSections: [
     title: "How Good is the JPG Quality After Conversion?",
     text: (
       <>
-        PDFLinx renders PDF pages at high resolution — giving you sharp, clear JPG images that accurately represent the original PDF content. Text remains readable, images look crisp, and visual quality is preserved. Read our guide on{" "}
+        PDFLinx renders every page at 144 DPI and saves it at 92% JPEG quality. Text stays readable at normal viewing size, though JPG is a lossy format, so fine edges can soften when you zoom far in. Read our guide on{" "}
         <a
           href="/blog/pdf-to-jpg-vs-png"
           className="text-blue-600 hover:underline font-medium"
@@ -463,17 +460,17 @@ seoSections: [
 
   {
     title:
-      "Why PDFLinx is the Best Free PDF to JPG Converter — No Watermark, No Limits",
+      "Free PDF to JPG Converter With No Watermark",
     text: (
       <>
-        Most free PDF to JPG converters add watermarks, limit the number of pages you can convert, or reduce image quality on free plans. PDFLinx does none of that — completely free, no signup, no watermark, and no daily conversion limit. Unlike iLovePDF and Smallpdf which restrict high-resolution output on free tiers, PDFLinx gives you full-quality output at zero cost. Read our{" "}
+        The converter is free, adds no watermark and has no daily conversion limit. The practical limit is your own device, because every page is rendered in your browser&apos;s memory. Read our{" "}
         <a
           href="/compare/pdflinx-vs-ilovepdf"
           className="text-blue-600 hover:underline font-medium"
         >
           PDFLinx vs iLovePDF comparison
         </a>{" "}
-        to see all free tier benefits.
+        to see how the two services differ.
       </>
     ),
   },
@@ -509,7 +506,7 @@ seoSections: [
       "Convert PDF to JPG on iPhone, Android, Mac & Windows — No App Needed",
     text: (
       <>
-        PDFLinx works entirely in your browser — no download, no installation, no app required. On iPhone or Android, open your browser and upload your PDF directly from your files app. On Mac or Windows, drag and drop your PDF and download the JPG images in seconds. Whether you need to convert PDF to JPG on mobile or desktop, PDFLinx works seamlessly across every platform and operating system.
+        PDFLinx works entirely in your browser — no download, no installation, no app required. On iPhone or Android, open your browser and upload your PDF directly from your files app. On Mac or Windows, choose your PDF and download the JPG images. Whether you need to convert PDF to JPG on mobile or desktop, PDFLinx works seamlessly across every platform and operating system.
       </>
     ),
   },
@@ -541,7 +538,7 @@ seoSections: [
     title: "PDF to JPG vs Screenshot — Why a Proper Converter is Better",
     text: (
       <>
-        Taking a screenshot of a PDF page gives you a low-resolution image that looks blurry when zoomed in or printed. A proper converter like PDFLinx renders each page at high resolution. If you only need image conversion for selected pages rather than the entire file, you can first use our{" "}
+        A screenshot captures only what fits on your screen, at your screen&apos;s resolution. The converter renders each whole page at 144 DPI, including the parts you would have to scroll to. If you only need image conversion for selected pages rather than the entire file, you can first use our{" "}
         <a
           href="/extract-pdf"
           className="text-blue-600 hover:underline font-medium"
@@ -560,30 +557,53 @@ seoSections: [
     ),
   },
 
-  {
-    title: "JPG vs PNG — Which Format Should You Choose?",
-    text: (
-      <>
-        JPG is the best choice for most PDF to image conversions — it produces smaller file sizes that are easy to share via email and messaging apps. If your document requires a completely lossless format with zero compression artifacts, try our dedicated{" "}
-        <a
-          href="/pdf-to-png"
-          className="text-blue-600 hover:underline font-medium"
-        >
-          PDF to PNG converter
-        </a>
-        . You can also read our detailed{" "}
-        <a
-          href="/blog/pdf-to-jpg-vs-png"
-          className="text-blue-600 hover:underline font-medium"
-        >
-          PDF to JPG vs PNG guide
-        </a>{" "}
-        to learn more.
-      </>
-    ),
-  },
 ],
 
+            guide: [
+              {
+                title: "High-resolution PDF to JPG: what DPI do you get?",
+                body: (
+                  <>
+                    <p>PDFLinx renders every page at <strong>144 DPI</strong> and saves it as a JPG at 92% quality. An A4 page becomes about 1190 × 1684 pixels and a US Letter page 1224 × 1584 pixels. There is no quality or DPI selector. Very large pages, such as posters, are scaled down to 16 megapixels.</p>
+                    <ul className="list-disc space-y-1 pl-5">
+                      <li><strong>72–96 DPI:</strong> enough for small on-screen previews.</li>
+                      <li><strong>144 DPI (this tool):</strong> suits screens, email, chat, slides and reading the page at normal size.</li>
+                      <li><strong>300 DPI:</strong> the usual choice for professional printing. This tool does not produce it.</li>
+                    </ul>
+                    <p>If you need a 300 DPI JPG, use desktop software that lets you set the resolution. With the free Poppler utilities, the command is <code className="rounded bg-stone-100 px-1">pdftoppm -jpeg -r 300 input.pdf page</code>.</p>
+                  </>
+                ),
+              },
+              {
+                title: "Batch convert multiple PDFs to JPG",
+                body: (
+                  <>
+                    <p>Select several PDFs together in the file picker, then click Convert to JPG once. You get a single file, pdf_to_jpg_batch.zip, with a numbered folder for each PDF and one JPG per page inside it.</p>
+                    <p>For a single PDF with several pages, the ZIP holds files named after the document, such as report-page-1.jpg. Files are converted one after another on your device, so big batches take longer and need more memory. If a PDF has a password, <a href="/unlock-pdf" className="text-blue-600 hover:underline font-medium">unlock it</a> first.</p>
+                  </>
+                ),
+              },
+              {
+                title: "JPG or PNG: which output should you choose?",
+                body: (
+                  <>
+                    <p>JPG is the best choice for most PDF to image conversions, especially photos and scans, because the files are usually smaller and easy to share by email or messaging apps. JPG compression is lossy, so sharp edges around small text and thin lines can blur slightly.</p>
+                    <p>PNG is lossless. Choose it for diagrams, screenshots, line art or pages you plan to edit and save again. For mostly blank text pages a PNG is not necessarily bigger. Our <a href="/pdf-to-png" className="text-blue-600 hover:underline font-medium">PDF to PNG converter</a> renders at the same 144 DPI, and the <a href="/blog/pdf-to-jpg-vs-png" className="text-blue-600 hover:underline font-medium">PDF to JPG vs PNG guide</a> compares the two in more detail. Both outputs have a white page background.</p>
+                  </>
+                ),
+              },
+              {
+                title: "PDF to JPG with no upload and no sign up",
+                body: (
+                  <>
+                    <p>Your PDF never leaves your device. A PDF library running in your browser draws each page and saves it as a JPG, so there is no server copy of your file and no account to create.</p>
+                    <p>You can check this yourself: open your browser&apos;s developer tools, switch to the Network tab, and convert a file. The page loads its scripts and visit analytics, but no request sends your PDF or your images.</p>
+                  </>
+                ),
+              },
+            ],
+
+            faqSchema: false, // FAQPage is part of the server @graph, see app/[tool]/page.js
             faqs: TOOL_FAQS["pdf-to-jpg"],
 
             ctaTitle: (
@@ -593,7 +613,7 @@ seoSections: [
               </>
             ),
             ctaDescription:
-              "Join thousands who trust PDFLinx for fast, high-quality PDF to JPG conversion every day.",
+              "Free, no account, and your PDF stays on your device.",
             ctaButton: "Choose PDF File",
           },
         }} />

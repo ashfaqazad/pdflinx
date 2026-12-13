@@ -1,6 +1,6 @@
 import HomeContent from "@/components/HomeContent";
 import JsonLd from "@/components/JsonLd";
-import { organizationSchema, websiteSchema } from "@/lib/siteSchema";
+import { organizationSchema, websiteSchema, siteAppSchema } from "@/lib/siteSchema";
 
 export const metadata = {
   title: { absolute: "PDFLinx - Free PDF Tools Online" },
@@ -23,6 +23,7 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
+      <JsonLd data={siteAppSchema} />
       <HomeContent />
     </>
   );

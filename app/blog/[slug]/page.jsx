@@ -2828,6 +2828,12 @@ const blogs = [
       <a href="/image-to-pdf" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-indigo-700 transition whitespace-nowrap">Try Image to PDF →</a>
     </div>
 
+    <p class="text-gray-700 leading-relaxed mb-6">
+      Is the picture you need inside a document? First
+      <a href="/pdf-to-jpg" class="text-indigo-600 font-medium hover:underline">convert PDF to JPG</a>
+      in your browser, then open the page images in any of the tools below.
+    </p>
+
     <!-- Comparison table -->
     <h2 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Quick comparison: top 5 image converter &amp; utility tools</h2>
 

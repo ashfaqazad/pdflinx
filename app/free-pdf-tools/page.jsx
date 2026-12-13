@@ -112,7 +112,7 @@ export default function FreePdfToolsPage() {
         { label: "PDF to Word", href: "/pdf-to-word", emoji: "📝", desc: "Convert PDF to editable DOCX. Formatting, images, and tables preserved." },
         { label: "PDF to Excel", href: "/pdf-to-excel", emoji: "📊", desc: "Extract PDF tables into editable Excel spreadsheets automatically." },
         { label: "PDF to PowerPoint", href: "/pdf-to-powerpoint", emoji: "📽️", desc: "Convert PDF slides back into editable PowerPoint PPTX format." },
-        { label: "PDF to JPG", href: "/pdf-to-jpg", emoji: "🖼️", desc: "Extract PDF pages as high-quality JPG images. Download individually or as ZIP." },
+        { label: "PDF to JPG", href: "/pdf-to-jpg", emoji: "🖼️", desc: "Turn PDF pages into JPG images. Several pages download as a ZIP." },
         { label: "PDF to PNG", href: "/pdf-to-png", emoji: "🖼️", desc: "Convert PDF pages into sharp PNG images with transparent background support." },
         { label: "PDF to Text", href: "/pdf-to-text", emoji: "📝", desc: "Extract plain text from PDF files for copying, editing, and reuse." },
         { label: "OCR PDF", href: "/ocr-pdf", emoji: "🔍", desc: "Use Optical Character Recognition to extract selectable text from scanned PDFs." },

@@ -881,7 +881,7 @@ seoSections: [
       "Free Image to PDF Converter — Convert JPG, PNG & WebP to PDF Online",
     text: (
       <>
-        Need to convert images to PDF? PDFLinx lets you convert JPG, PNG, and WebP images to PDF online for free — instantly and without any software installation. Whether you have a single photo or a batch of scanned documents, PDFLinx combines them into a clean, properly formatted PDF in seconds. If you ever need to extract images back from a document, try our <a href="/pdf-to-png" className="text-blue-600 hover:underline font-medium">PDF to PNG converter</a>. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
+        Need to convert images to PDF? PDFLinx lets you convert JPG, PNG, and WebP images to PDF online for free — instantly and without any software installation. Whether you have a single photo or a batch of scanned documents, PDFLinx combines them into a clean, properly formatted PDF in seconds. If you ever need to extract images back from a document, try our <a href="/pdf-to-png" className="text-blue-600 hover:underline font-medium">PDF to PNG converter</a>, or use the <a href="/pdf-to-jpg" className="text-blue-600 hover:underline font-medium">PDF to JPG converter</a> for smaller image files. No signup, no watermark, no hidden limits — works on Windows, Mac, iPhone, and Android.
       </>
     ),
   },

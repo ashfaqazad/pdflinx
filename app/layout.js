@@ -173,69 +173,6 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* Schema JSON-LD */}
-        <Script
-          id="all-schema"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebApplication",
-                  name: "PDF Linx — Free PDF Tools",
-                  url: "https://pdflinx.com",
-                  applicationCategory: "UtilityApplication",
-                  operatingSystem: "All",
-                  browserRequirements:
-                    "Requires JavaScript and a modern browser",
-                  offers: {
-                    "@type": "Offer",
-                    price: "0",
-                    priceCurrency: "USD",
-                  },
-                  description:
-                    "Free online PDF tools to convert, merge, split, compress, protect, unlock, rotate, sign, watermark, and edit PDFs.",
-                  featureList: [
-                    "Merge PDF",
-                    "Split PDF",
-                    "Compress PDF",
-                    "Protect PDF",
-                    "Unlock PDF",
-                    "Rotate PDF",
-                    "Sign PDF",
-                    "Edit PDF",
-                    "OCR PDF",
-                    "Add Watermark",
-                    "PDF to Word",
-                    "Word to PDF",
-                    "Excel to PDF",
-                    "PowerPoint to PDF",
-                    "JPG to PDF",
-                    "Image to PDF",
-                    "PDF to JPG",
-                  ],
-                  creator: {
-                    "@type": "Organization",
-                    name: "PDF Linx",
-                  },
-                },
-                {
-                  "@type": "BreadcrumbList",
-                  itemListElement: [
-                    {
-                      "@type": "ListItem",
-                      position: 1,
-                      name: "Home",
-                      item: "https://pdflinx.com/",
-                    },
-                  ],
-                },
-              ],
-            }),
-          }}
-        />
 
 
       </body>

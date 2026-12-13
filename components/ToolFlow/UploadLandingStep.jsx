@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 
 import UploadStep from "./UploadStep";
+import NextImage from "next/image";
 
 /* ─────────────────────────────────────────
    DEFAULT DATA  (same keys as before)
@@ -513,7 +514,7 @@ function HowItWorksSection({
         </SectionSub>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-3">
-          {steps.map(({ n, title, desc }, idx) => {
+          {steps.map(({ n, title, desc, image }, idx) => {
             const { iconBg, icon: Icon, iconColor } = stepStyles[idx] || stepStyles[0];
             return (
               <div
@@ -529,7 +530,17 @@ function HowItWorksSection({
                   <Icon className={`h-5 w-5 ${iconColor}`} />
                 </div>
                 <h3 className="mb-1.5 font-semibold text-stone-900">{title}</h3>
-                <p className="text-sm leading-relaxed text-stone-500">{desc}</p>
+                <p className="text-sm leading-6 text-stone-500">{desc}</p>
+                {image && (
+                  <NextImage
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="mt-4 h-auto w-full rounded-xl border border-stone-200"
+                  />
+                )}
               </div>
             );
           })}
@@ -829,11 +840,11 @@ function SeoSection({
 //         <SectionTitle>{title || "Frequently asked questions"}</SectionTitle>
 //         <SectionSub>Quick answers about PDF to Word conversion, OCR, file safety, and more.</SectionSub>
 
-function FaqSection({ faqs, title, subtitle }) {
+function FaqSection({ faqs, title, subtitle, schema = true }) {
   return (
     <div className="bg-white py-20">
       {/* FAQPage schema is generated from the exact FAQs rendered below, so they always match */}
-      {faqs?.length > 0 && <JsonLd data={buildFaqSchema(faqs)} />}
+      {schema && faqs?.length > 0 && <JsonLd data={buildFaqSchema(faqs)} />}
       <div className="mx-auto max-w-6xl px-6">
         <Eyebrow color="text-violet-600">Help Center</Eyebrow>
         <SectionTitle>{title || "Frequently asked questions"}</SectionTitle>
@@ -1121,6 +1132,23 @@ export default function UploadLandingStep({
 
       </section>
 
+      {/* ── SPECS TABLE (only pages that pass content.specs) ── */}
+      {content.specs && (
+        <section className="mx-auto max-w-3xl px-6 pb-12">
+          <h2 className="font-display text-2xl font-normal tracking-tight text-stone-900">{content.specsTitle}</h2>
+          <table className="mt-4 w-full border-collapse overflow-hidden rounded-xl bg-white text-sm">
+            <tbody>
+              {content.specs.map(([label, value]) => (
+                <tr key={label} className="border border-stone-200">
+                  <th scope="row" className="w-2/5 px-4 py-2 text-left font-semibold text-stone-800">{label}</th>
+                  <td className="px-4 py-2 text-stone-600">{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       {/* ── STATS STRIP ── */}
       <StatsStrip stats={stats} />
 
@@ -1167,6 +1195,20 @@ export default function UploadLandingStep({
         <WhySection items={whyItems} title={content.whyTitle} />
       </RevealOnScroll>
 
+      {/* ── LONG-FORM GUIDE (only pages that pass content.guide) ── */}
+      {content.guide && (
+        <div className="bg-white pt-16">
+          <div className="mx-auto max-w-3xl space-y-12 px-6">
+            {content.guide.map((section) => (
+              <section key={section.title}>
+                <h2 className="font-display text-2xl font-normal tracking-tight text-stone-900">{section.title}</h2>
+                <div className="mt-3 space-y-3 text-sm leading-7 text-stone-600">{section.body}</div>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* ── SEO SECTIONS ── */}
       {/* {content.seoSections?.length > 0 && <SeoSection sections={content.seoSections} />} */}
       {content.seoSections?.length > 0 && (
@@ -1189,7 +1231,7 @@ export default function UploadLandingStep({
 
       {/* ── FAQ ── */}
       <RevealOnScroll>
-        <FaqSection faqs={faqs} title={content.faqTitle} subtitle={content.faqSubtitle} />
+        <FaqSection faqs={faqs} title={content.faqTitle} subtitle={content.faqSubtitle} schema={content.faqSchema !== false} />
       </RevealOnScroll>
 
       {/* ── RELATED TOOLS ── */}

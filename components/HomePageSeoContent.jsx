@@ -41,9 +41,9 @@ export function PdfIntroSection() {
           <Link href="/image-to-pdf" className={linkClass}>
             Image to PDF
           </Link>
-          , or pull pages back out as images with{" "}
+          , or go the reverse way and{" "}
           <Link href="/pdf-to-jpg" className={linkClass}>
-            PDF to JPG
+            turn PDF pages into images
           </Link>
           . Sending a spreadsheet?{" "}
           <Link href="/excel-pdf" className={linkClass}>

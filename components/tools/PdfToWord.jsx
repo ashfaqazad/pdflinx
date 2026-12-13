@@ -458,6 +458,10 @@ export default function PdfToWord({ seo }) {
                     >
                       PDF to Text converter
                     </a>
+                    , and if you only need a picture of each page,{" "}
+                    <a href="/pdf-to-jpg" className="text-blue-600 hover:underline font-medium">
+                      convert PDF to JPG
+                    </a>
                     . Once you finish editing your DOCX file in Microsoft Word,
                     Google Docs, or LibreOffice, you can easily convert it back
                     using our{" "}

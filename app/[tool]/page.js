@@ -2,9 +2,17 @@ import { notFound } from "next/navigation";
 import { seoData } from "@/lib/seoData";
 import { generateSchemas } from "@/lib/generateSchemas";
 import ToolLoader from "@/components/ToolLoader";
+import { TOOL_FAQS } from "@/lib/toolFaqs";
+import { PDF_TO_JPG_STEPS } from "@/lib/pdfToJpgContent";
 import { pageTitle } from "@/lib/metaTitle";
 
 const SITE_URL = "https://pdflinx.com";
+
+// Pages that put their visible HowTo steps and FAQs into the server-rendered @graph.
+// Their component must set `faqSchema: false` so FAQPage is not emitted twice.
+const SCHEMA_CONTENT = {
+  "pdf-to-jpg": { howToSteps: PDF_TO_JPG_STEPS, faqs: TOOL_FAQS["pdf-to-jpg"] },
+};
 
 // 🔹 Resolve base tool (for variants)
 function resolveBaseTool(slug) {
@@ -87,7 +95,7 @@ export default async function ToolPage({ params }) {
   if (!baseTool) notFound();
 
   // ✅ Server-side JSON-LD (raw HTML mein aayega)
-  const schemas = generateSchemas(pageData);
+  const schemas = generateSchemas(pageData, SCHEMA_CONTENT[tool]);
 
   return (
     <>
