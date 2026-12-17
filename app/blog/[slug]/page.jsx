@@ -4932,6 +4932,11 @@ import {
   SITE_URL,
 } from "@/lib/blogMeta";
 
+// Pre-render every blog post as static HTML at build time.
+export function generateStaticParams() {
+  return blogs.map((b) => ({ slug: b.slug }));
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = blogs.find((b) => b.slug === slug);
