@@ -48,10 +48,23 @@ Object.assign(toolFiles, {
   "pdf-to-word-for-students": toolFiles["pdf-to-word"],
 });
 
+// Variant pages in lib/seoData.js (e.g. /pdf-to-word-no-signup) reuse their baseTool's component;
+// their own H1/intro text lives in lib/seoData.js, so that file counts towards their date.
+const variantSlugs = new Set();
+const { seoData } = await import("../lib/seoData.js");
+for (const [slug, meta] of Object.entries(seoData)) {
+  const base = meta.baseTool;
+  if (base && !toolFiles[slug] && toolFiles[base]) {
+    toolFiles[slug] = toolFiles[base];
+    variantSlugs.add(slug);
+  }
+}
+
 for (const [slug, file] of Object.entries(toolFiles)) {
   const src = read(file);
   const libs = [...src.matchAll(/from\s+"@\/(lib\/[A-Za-z0-9_]+)"/g)].map((m) => `${m[1]}.js`);
   const extra = slug === "compress-pdf-savings-calculator" ? ["app/compress-pdf-savings-calculator/page.jsx"] : [];
+  if (variantSlugs.has(slug)) extra.push("lib/seoData.js");
   const d = day(gitDate([file, ...libs, ...extra]));
   if (d) result[`/${slug}`] = d;
 }

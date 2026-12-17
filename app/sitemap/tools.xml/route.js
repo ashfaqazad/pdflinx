@@ -1,26 +1,46 @@
 import lastmod from "@/lib/lastmod.json";
+import { seoData } from "@/lib/seoData";
 
 // app/sitemap/tools.xml/route.js
+//
+// Tool URLs are generated from lib/seoData.js, so every tool page (including
+// variants like /pdf-to-word-no-signup) is listed automatically when it is added there.
+// A page is skipped if its canonical points to another URL or if it is marked noindex.
+
+const BASE_URL = "https://pdflinx.com";
+
+// Tool pages that have their own route and are not in seoData.
+const EXTRA_TOOL_ROUTES = ["/compress-pdf-savings-calculator"];
+
+function normalize(url) {
+  return url.replace(/^https?:\/\/(www\.)?pdflinx\.com/, "").replace(/\/+$/, "") || "/";
+}
+
+function isNoindex(robots) {
+  if (!robots) return false;
+  if (typeof robots === "string") return /noindex/i.test(robots);
+  return robots.index === false;
+}
+
+function isIndexable(slug, meta) {
+  if (isNoindex(meta.robots)) return false;
+  if (meta.canonical && normalize(meta.canonical) !== `/${slug}`) return false;
+  return true;
+}
+
+function getToolRoutes() {
+  const fromSeoData = Object.entries(seoData)
+    .filter(([slug, meta]) => isIndexable(slug, meta))
+    .map(([slug]) => `/${slug}`);
+  return [...new Set([...fromSeoData, ...EXTRA_TOOL_ROUTES])];
+}
 
 export async function GET() {
-  const baseUrl = "https://pdflinx.com";
-
-  const toolRoutes = [
-    "/pdf-to-word", "/pdf-to-word-for-students", "/word-to-pdf", "/image-to-pdf",
-    "/compress-pdf", "/merge-pdf", "/split-pdf", "/excel-pdf", "/pdf-to-jpg",
-    "/ppt-to-pdf", "/protect-pdf", "/unlock-pdf", "/rotate-pdf", "/sign-pdf",
-    "/ocr-pdf", "/edit-pdf", "/add-watermark", "/pdf-to-excel",
-    "/compress-pdf-savings-calculator", "/remove-pages", "/add-page-numbers",
-    "/html-to-pdf", "/pdf-to-png", "/pdf-to-text", "/text-to-pdf",
-    "/pdf-to-powerpoint", "/crop-pdf", "/extract-pdf", "/organize-pdf",
-    "/repair-pdf", "/redact-pdf", "/ai-summarize", "/chat-with-pdf"
-  ];
-
-  const urlsXml = toolRoutes
+  const urlsXml = getToolRoutes()
     .map(
       (route) => `
   <url>
-    <loc>${baseUrl}${route}</loc>
+    <loc>${BASE_URL}${route}</loc>
     ${lastmod[route] ? `
     <lastmod>${lastmod[route]}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
