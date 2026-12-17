@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 
 export const metadata = {
   title: { absolute: 'Privacy Policy | PDF Linx' },
