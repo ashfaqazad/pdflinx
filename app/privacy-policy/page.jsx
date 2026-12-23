@@ -103,6 +103,29 @@ export default function PrivacyPolicy() {
             Google&apos;s Advertising Policies
           </a>.
         </p>
+        <p className="mb-4">
+          Third-party vendors, including Google, use cookies to serve ads based on your
+          prior visits to this website or other websites. Google&apos;s use of advertising
+          cookies enables it and its partners to serve ads to you based on your visits to
+          this site and/or other sites on the internet. You can opt out of personalized
+          advertising by visiting{' '}
+          <a
+            href="https://adssettings.google.com"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Ads Settings
+          </a>. To learn how Google uses information from sites that use its services, see{' '}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            className="text-blue-600 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            How Google uses information from sites or apps that use our services
+          </a>.
+        </p>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">Third-Party Links</h2>
         <p className="mb-4">

@@ -1528,7 +1528,7 @@ const blogs = [
     <li><a href="/ocr-pdf" class="text-indigo-600 hover:underline"><strong>OCR PDF</strong></a> — Make scanned handouts and printed notes fully searchable and copyable</li>
   </ul>
 
-  <p>No ads, no watermarks, no subscription required. Everything runs in the browser.</p>
+  <p>No watermarks and no subscription required. Everything runs in the browser.</p>
 
   <h2>2. Notion — For Notes and Organization</h2>
 
@@ -1852,7 +1852,7 @@ const blogs = [
 
   <h2>Is There Really No Catch?</h2>
 
-  <p>The honest answer: no daily conversion limit, no forced account, no watermark, and no credit card requirement anywhere in the flow. The trade-off some free tools apply — showing ads, capping file size aggressively, or restricting batch uploads — is worth knowing about upfront:</p>
+  <p>The honest answer: no daily conversion limit, no forced account, no watermark, and no credit card requirement anywhere in the flow. The trade-off some free tools apply — capping file size aggressively or restricting batch uploads — is worth knowing about upfront:</p>
 
   <ul class="list-disc list-inside space-y-2 ml-4 text-lg">
     <li>Single files convert directly to PDF</li>
@@ -2810,7 +2810,7 @@ const blogs = [
       Whether you just bought a new iPhone (which saves photos as HEIC) or received a
       WebP file that won't open in your editing software, you need a reliable image converter.
       And once the image is sorted, you often need a quick utility too — a compressor, a resizer,
-      a QR code or a password generator. Most tools are paid, full of ads, or require you to create an account just to
+      a QR code or a password generator. Most tools are paid or require you to create an account just to
       download your file.
     </p>
 

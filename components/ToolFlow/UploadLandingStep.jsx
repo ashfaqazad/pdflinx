@@ -662,7 +662,7 @@ function WhySection({ items, title }) {
         <Eyebrow>Why Choose PDFLinx?</Eyebrow>
         <SectionTitle>{title || "Built for simplicity. Backed by trust."}</SectionTitle>
         <SectionSub>
-          Free PDF tools without the catch — no ads, no upsells, no account walls.
+          Free PDF tools with no upsells and no account walls.
         </SectionSub>
 
         <div className="mt-10 grid grid-cols-1 gap-[1.5px] overflow-hidden rounded-2xl border-2 border-stone-200 bg-stone-200 sm:grid-cols-2">

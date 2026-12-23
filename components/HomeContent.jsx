@@ -461,7 +461,7 @@ export default function HomeContent() {
                     <p className={styles.eyebrow}>Why PDF Linx</p>
                     <h2 className={styles.secTitle}>Built Different. On Purpose.</h2>
                     <p className={styles.secSub}>
-                        Most PDF tools are cluttered with ads, complicated workflows, or unnecessary signup requirements.
+                        Most PDF tools come with complicated workflows or unnecessary signup requirements.
                         PDF Linx keeps PDF tools simple, fast, and easy to use.
                     </p>
 

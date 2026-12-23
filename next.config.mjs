@@ -8,16 +8,28 @@ const withBundleAnalyzer = bundleAnalyzer({
 //  - pdf.js (cdnjs) and tesseract.js (jsDelivr) scripts, plus blob: workers and wasm (qpdf, tesseract core)
 //  - Google Analytics / Tag Manager
 //  - https: for connect/img/style/font because HTML to PDF loads a user-supplied URL and its assets
+//  - Google AdSense: its loader script, the scripts it pulls in, and the iframes ads render in
+const adsenseHosts = [
+  "https://pagead2.googlesyndication.com",
+  "https://*.googlesyndication.com",
+  "https://*.doubleclick.net",
+  "https://*.googleadservices.com",
+  "https://*.googletagservices.com",
+  "https://*.adtrafficquality.google",
+  "https://www.google.com",
+  "https://adservice.google.com",
+  "https://fundingchoicesmessages.google.com",
+].join(" ");
 const isDev = process.env.NODE_ENV !== "production";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net ${adsenseHosts}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https:",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
   `connect-src 'self' blob: data: https:${isDev ? " ws: wss:" : ""}`,
   "worker-src 'self' blob:",
-  "frame-src 'self' blob: data:",
+  `frame-src 'self' blob: data: ${adsenseHosts}`,
   "media-src 'self' blob: data:",
   "object-src 'none'",
   "base-uri 'self'",

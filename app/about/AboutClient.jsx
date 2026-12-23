@@ -523,7 +523,7 @@ export default function About() {
                 💡 "Why does a simple task need this much friction?"
               </div>
               <p style={{ fontSize: 14, color: "#3D3D3D", lineHeight: 1.8, marginBottom: ".75rem" }}>
-                So over a weekend, I built my own. No tracking, no ads, no "create an account" nonsense. Just drop a file, get results, leave. It felt <strong style={{ color: "#E8380D" }}>right.</strong>
+                So over a weekend, I built my own. No "create an account" nonsense. Just drop a file, get results, leave. It felt <strong style={{ color: "#E8380D" }}>right.</strong>
               </p>
               <p style={{ fontSize: 14, color: "#3D3D3D", lineHeight: 1.8 }}>
                 In November, I shared it on Reddit and it <strong>picked up real traction</strong> — students, freelancers, and fellow devs started using it. A friend merged her thesis PDFs in seconds, a café owner made QR codes for their menu.
@@ -686,7 +686,7 @@ export default function About() {
                   <div style={{ fontSize: "1.8rem", marginBottom: ".8rem" }}>🧑‍💻</div>
                   <h3 style={{ fontFamily: "'Instrument Serif', serif", fontSize: "1.1rem", color: "#111", marginBottom: ".5rem" }}>No corporate meetings. Ever.</h3>
                   <p style={{ fontSize: 13.5, color: "#3D3D3D", lineHeight: 1.8 }}>
-                    No investors pushing ads. Just me (a dev who hates subscription fatigue) and my laptop, shipping updates when real people need them.
+                    No investors calling the shots. Just me (a dev who hates subscription fatigue) and my laptop, shipping updates when real people need them.
                   </p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: "1rem" }}>
                     <span className="stag">✅ 100% human-made</span>

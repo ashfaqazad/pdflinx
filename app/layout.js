@@ -145,13 +145,13 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://www.googletagmanager.com" />
 
 
-        {/* Google AdSense Verification */}
-
-        {/* <script
+        {/* Google AdSense: plain tags so they are in the server-rendered HTML of every page */}
+        <meta name="google-adsense-account" content="ca-pub-4413863635768994" />
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4413863635768994"
           crossOrigin="anonymous"
-        /> */}
+        />
 
       </head>
       {/* <body className="flex min-h-screen flex-col bg-gray-50 font-sans"> */}
