@@ -28,7 +28,6 @@ export default function SubmitPage() {
     "https://pdflinx.com/compare/pdflinx-vs-ilovepdf",
     "https://pdflinx.com/compare/pdflinx-vs-smallpdf",
     "https://pdflinx.com/pdf-to-word",
-    "https://pdflinx.com/pdf-to-word-for-students",
     "https://pdflinx.com/word-to-pdf",
     "https://pdflinx.com/image-to-pdf",
     "https://pdflinx.com/compress-pdf",

@@ -102,6 +102,9 @@ const nextConfig = {
     return [
       // Internal redirects only
       // Specific /tools/* rules come first so these never become two-step redirect chains
+      // Near-duplicate /pdf-to-word variant pages were merged into /pdf-to-word
+      { source: "/:slug(pdf-to-word-for-students|pdf-to-word-no-signup|pdf-to-word-multiple-files)", destination: "/pdf-to-word", permanent: true },
+      { source: "/tools/:slug(pdf-to-word-for-students|pdf-to-word-no-signup|pdf-to-word-multiple-files)", destination: "/pdf-to-word", permanent: true },
       { source: "/tools/excel-to-pdf", destination: "/excel-pdf", permanent: true },
       { source: "/tools/jpg-to-pdf", destination: "/image-to-pdf", permanent: true },
       {

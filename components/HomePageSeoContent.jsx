@@ -97,8 +97,8 @@ export function PdfIntroSection() {
           </Link>{" "}
           when slides need editing again. Students converting an assignment
           can use{" "}
-          <Link href="/pdf-to-word-for-students" className={linkClass}>
-            PDF to Word for students
+          <Link href="/pdf-to-word" className={linkClass}>
+            PDF to Word
           </Link>{" "}
           for a clean, editable file, while freelancers can{" "}
           <Link href="/protect-pdf" className={linkClass}>

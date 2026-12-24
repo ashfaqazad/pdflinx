@@ -1520,7 +1520,7 @@ const blogs = [
   <p>The tools students use most often:</p>
 
   <ul class="list-disc list-inside space-y-2 ml-4 text-lg">
-    <li><a href="/pdf-to-word-for-students" class="text-indigo-600 hover:underline"><strong>PDF to Word converter</strong></a> — Convert lecture notes and assignment PDFs into editable Word documents for annotation and reformatting</li>
+    <li><a href="/pdf-to-word" class="text-indigo-600 hover:underline"><strong>PDF to Word converter</strong></a> — Convert lecture notes and assignment PDFs into editable Word documents for annotation and reformatting</li>
     <li><a href="/merge-pdf" class="text-indigo-600 hover:underline"><strong>Merge PDF</strong></a> — Combine multiple assignment sections or scanned pages into a single submission file</li>
     <li><a href="/compress-pdf" class="text-indigo-600 hover:underline"><strong>Compress PDF</strong></a> — Reduce file size before uploading to LMS platforms or emailing to professors</li>
     <li><a href="/word-to-pdf" class="text-indigo-600 hover:underline"><strong>Word to PDF</strong></a> — Convert final essays and reports to PDF before submission</li>

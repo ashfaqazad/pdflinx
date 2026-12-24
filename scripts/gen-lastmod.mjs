@@ -45,10 +45,9 @@ Object.assign(toolFiles, {
   "merge-pdf": "app/merge-pdf/MergePdfClient.jsx",
   "split-pdf": "app/split-pdf/SplitPdfClient.jsx",
   "compress-pdf-savings-calculator": "components/CompressionSavingsCalculator.jsx",
-  "pdf-to-word-for-students": toolFiles["pdf-to-word"],
 });
 
-// Variant pages in lib/seoData.js (e.g. /pdf-to-word-no-signup) reuse their baseTool's component;
+// Variant pages in lib/seoData.js (e.g. /word-to-pdf-no-signup) reuse their baseTool's component;
 // their own H1/intro text lives in lib/seoData.js, so that file counts towards their date.
 const variantSlugs = new Set();
 const { seoData } = await import("../lib/seoData.js");

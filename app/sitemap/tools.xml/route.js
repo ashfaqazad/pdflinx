@@ -4,7 +4,7 @@ import { seoData } from "@/lib/seoData";
 // app/sitemap/tools.xml/route.js
 //
 // Tool URLs are generated from lib/seoData.js, so every tool page (including
-// variants like /pdf-to-word-no-signup) is listed automatically when it is added there.
+// variants like /word-to-pdf-no-signup) is listed automatically when it is added there.
 // A page is skipped if its canonical points to another URL or if it is marked noindex.
 
 const BASE_URL = "https://pdflinx.com";

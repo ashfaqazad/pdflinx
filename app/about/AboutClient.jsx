@@ -743,7 +743,7 @@ export default function About() {
                 </a>, a sister site for everyday file conversions. No agency, no outsourcing — just one person who enjoys building tools that don't waste your time.
               </p>
               
-                <a href="https://ashfaqdev.cloud"
+                <a href="https://ashfaqdev.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="dev-link-btn"
@@ -766,7 +766,7 @@ export default function About() {
             Explore all 31+ tools →
           </Link>
           <p style={{ marginTop: "1rem", fontSize: 12, color: "rgba(255,255,255,.5)" }}>
-            ⭐ Built independently · No tracking · Made with ❤ · No data retained
+            ⭐ Built independently · Made with ❤ · Most tools run in your browser; AI Summarize, Chat with PDF and PPT to PDF send data to a server
           </p>
         </div>
 

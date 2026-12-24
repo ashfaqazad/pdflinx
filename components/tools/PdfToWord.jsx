@@ -428,15 +428,8 @@ export default function PdfToWord({ seo }) {
                       className="text-blue-600 hover:underline font-medium"
                     >
                       online PDF Editor
-                    </a>{" "}
-                    or try our specialized{" "}
-                    <a
-                      href="/pdf-to-word-for-students"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      PDF to Word for Students
-                    </a>{" "}
-                    tool.
+                    </a>
+                    .
                   </>
                 ),
               },
@@ -601,14 +594,7 @@ export default function PdfToWord({ seo }) {
                   <>
                     ✓ <strong>Students & Researchers:</strong> Convert study
                     notes, research papers, theses, and assignments into
-                    editable format using our{" "}
-                    <a
-                      href="/pdf-to-word-for-students"
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      student document converter
-                    </a>
-                    . Check out the{" "}
+                    editable format. Check out the{" "}
                     <a
                       href="/blog/best-tools-for-students"
                       className="text-blue-600 hover:underline font-medium"
