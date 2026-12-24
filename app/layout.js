@@ -1,34 +1,9 @@
 // app/layout.js
 import "./globals.css";
-import { Sora, DM_Sans, Instrument_Serif } from "next/font/google";
+import { sora, dmSans, instrumentSerif } from "@/app/fonts";
 import Script from "next/script";
 // import HistatsTracker from "@/components/HistatsTracker";
 import LayoutShell from "@/components/LayoutShell";
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sora",
-  display: "swap",
-  preload: true,
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-dm-sans",
-  display: "swap",
-  preload: true,
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-  preload: true,
-});
 
 export const viewport = {
   width: "device-width",

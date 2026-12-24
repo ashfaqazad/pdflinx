@@ -3,11 +3,9 @@
 
 "use client";
 import { useState } from "react";
-import { Syne, DM_Sans } from "next/font/google";
+import { dmSans } from "@/app/fonts";
+import { syne } from "@/app/fonts/syne";
 import styles from "./embed-code.module.css";
-
-const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-syne" });
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const TOOLS = [
   { id: "compress-pdf", label: "Compress PDF",  icon: "🗜️" },
